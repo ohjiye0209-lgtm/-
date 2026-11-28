@@ -172,6 +172,24 @@ button{font:inherit; color:inherit; cursor:pointer; border:0; background:none}
 .choice.wrong{border-color:#E8A79F; background:var(--bad-soft)}
 .choice.wrong .k{background:#F8D5CF; color:var(--bad)}
 .choice.dim{opacity:.5}
+.choice.sel{border-color:#C2557F; background:#FFF4F9; box-shadow:var(--shadow-sm)}
+.choice.sel .k{background:#F8D5E4; color:var(--pink-ink)}
+.choice.sel .mk::after{content:'✓'; font-weight:900; color:#C2557F}
+
+/* ===== 시험 모드(마지막에 채점) ===== */
+.gradebar{display:flex; flex-wrap:wrap; gap:7px; padding:0 2px 10px}
+.gradebar .chip{font-size:12px; padding:7px 11px}
+.chip.gchip.on{background:linear-gradient(135deg,#2F6B45,#3F8F5F); border-color:#2F6B45; color:#fff}
+.chip.gchip.instant.on{background:linear-gradient(135deg,#A23B67,#C2557F); border-color:#A23B67}
+.cardnav{display:flex; gap:8px; margin-top:14px}
+.cardnav .next{margin-top:0; flex:1 1 0; width:auto; min-width:0}
+.cardnav .next.prevnav{flex:0 0 auto; padding:14px 16px; background:#F7F1E7; color:var(--ink); box-shadow:none}
+.blankwarn{margin-top:12px; padding:11px 13px; border-radius:15px; background:#FFF7DC; border:1px solid #F0DCA4;
+  font-size:12.5px; font-weight:700; color:#7A5E13; line-height:1.55; text-align:left}
+.wcard .wpick{margin:5px 0 0; font-size:12.5px; font-weight:800; color:var(--bad)}
+.fc-exam{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:0 0 12px; padding:11px 13px; border-radius:16px;
+  background:linear-gradient(160deg,#FFF7DA,#FFE9F0); border:1.5px solid #FAD98F; font-size:12.5px; font-weight:700; color:#8A5A12}
+.fc-exam button{margin-left:auto; padding:7px 12px; border-radius:999px; background:#fff; border:1px solid #EBCB84; font-size:12px; font-weight:800; color:#8A5A12; white-space:nowrap}
 
 .fb{margin-top:14px; border-radius:18px; padding:14px 15px; display:none; animation:pop .26s ease}
 .fb.show{display:block}
@@ -214,7 +232,7 @@ button{font:inherit; color:inherit; cursor:pointer; border:0; background:none}
 .gbar .track{flex:1; height:8px; border-radius:999px; background:#F3EBDD; overflow:hidden}
 .gbar .track i{display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,#A7E3BC,#86EFAC)}
 .gbar .val{width:42px; text-align:right; font-weight:800; font-variant-numeric:tabular-nums; color:var(--muted)}
-.wronglist{text-align:left; display:flex; flex-direction:column; gap:8px; margin-bottom:16px; max-height:320px; overflow:auto}
+.wronglist{text-align:left; display:flex; flex-direction:column; gap:8px; margin-bottom:16px}
 .wcard{border:1px solid var(--line-2); border-radius:16px; padding:11px 13px; background:#FFFDF9}
 .wcard .wtop{display:flex; align-items:center; gap:9px}
 .wcard .wh{font-family:'Noto Serif KR',serif; font-weight:900; font-size:22px; letter-spacing:.04em}
@@ -425,7 +443,7 @@ body.spot-open{overflow:hidden}
 
   <div class="hero">
     <b>11/21 시험에서 틀린 것만 먼저 풀어 보자!</b>
-    <span>정답을 누르면 바로 O·X와 설명이 나와요. 헷갈리는 카드엔 기억 힌트가 붙어 있어요.</span>
+    <span>끝까지 풀고 마지막에 한꺼번에 채점해요. 고른 답은 바로 O·X가 뜨지 않으니 시험처럼 풀어 봐요.</span>
     <button class="hero-go" id="heroCards" type="button">🃏 큰 낱말카드로 보기 →</button>
   </div>
 
@@ -443,6 +461,11 @@ body.spot-open{overflow:hidden}
       <button class="chip miss" data-mode="miss">📌 풀다가 틀린 문제 <span class="n" id="nMiss"></span></button>
       <button class="chip" data-mode="all">📚 전체 <span class="n" id="nAll"></span></button>
       <button class="chip" id="shuffleBtn" aria-pressed="false">🔀 순서 섞기</button>
+    </div>
+
+    <div class="gradebar" id="gradeChips" role="group" aria-label="채점 방식">
+      <button class="chip gchip on" data-gm="exam" type="button" aria-pressed="true">📝 마지막에 채점</button>
+      <button class="chip gchip instant" data-gm="instant" type="button" aria-pressed="false">⚡ 바로 채점</button>
     </div>
 
     <div class="todaybar on" id="todayBar">
@@ -484,6 +507,8 @@ body.spot-open{overflow:hidden}
       <button class="fc-mode-btn on" data-fcmode="show" type="button" aria-pressed="true"><span class="em">👀</span> 뜻 바로 보기</button>
       <button class="fc-mode-btn" data-fcmode="hide" type="button" aria-pressed="false"><span class="em">🙈</span> 가리고 외우기</button>
     </div>
+
+    <div class="fc-exam" id="fcExamBar" hidden></div>
 
     <div class="fc-switch three" role="tablist" aria-label="낱말카드 범위">
       <button class="fc-tab on" data-set="today" role="tab" aria-selected="true">🎯 오늘 틀린 것<span class="sub">11/21</span><span class="n" id="fcNToday">0</span></button>
@@ -919,8 +944,12 @@ const NOTES = [
    퀴즈 로직
    ========================================================= */
 const LSKEY='hanjaQuizWrong_v1';
+const GMKEY='hanjaQuizGradeMode_v1';
 const $=s=>document.querySelector(s);
-const state={mode:'today',queue:[],idx:0,answered:false,ok:0,wrongNow:[],stats:{},shuffle:false};
+const state={mode:'today',queue:[],idx:0,answered:false,ok:0,wrongNow:[],wrongDetail:[],stats:{},shuffle:false,
+  ans:{},confirmGrade:false,
+  gradeMode:(()=>{ try{ return localStorage.getItem(GMKEY)==='instant'?'instant':'exam'; }catch(e){ return 'exam'; } })()};
+const isExam=()=>state.gradeMode==='exam';
 
 function loadMiss(){ try{ const v=JSON.parse(localStorage.getItem(LSKEY)||'[]'); return Array.isArray(v)?v:[]; }catch(e){ return []; } }
 function saveMiss(a){ try{ localStorage.setItem(LSKEY, JSON.stringify([...new Set(a)])); }catch(e){} }
@@ -945,8 +974,8 @@ function buildQueue(){
   else list=Q.slice();
   if(state.shuffle) list=shuffle(list);
   state.queue=list;
-  state.idx=0; state.ok=0; state.wrongNow=[]; state.stats={};
-  state.answered=false;
+  state.idx=0; state.ok=0; state.wrongNow=[]; state.wrongDetail=[]; state.stats={};
+  state.answered=false; state.ans={}; state.confirmGrade=false;
 }
 function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; }
 
@@ -991,7 +1020,12 @@ function renderCard(){
     box.appendChild(b);
   });
   const fb=$('#fb'); fb.className='fb'; fb.innerHTML='';
-  const p=$('#barFill'); p.style.width=Math.round(state.idx/state.queue.length*100)+'%';
+  if(isExam()){
+    const a=ansEnsure(q.id);
+    [...box.children].forEach((b,i)=> b.classList.toggle('sel', a.sel===i));
+    renderNav();
+  }
+  const p=$('#barFill'); p.style.width=Math.round((state.idx+(isExam()?1:0))/state.queue.length*100)+'%';
   $('#pnum').textContent=(state.idx+1)+' / '+state.queue.length;
   counts();
   document.querySelectorAll('.chip[data-mode]').forEach(c=>{
@@ -1002,8 +1036,16 @@ function renderCard(){
 
 function answer(i){
   if(state.answered) return;
-  state.answered=true;
   const q=state.queue[state.idx];
+  if(isExam()){
+    const a=ansEnsure(q.id);
+    a.sel=i;
+    [...document.querySelectorAll('.choice')].forEach((b,n)=>b.classList.toggle('sel', n===i));
+    state.confirmGrade=false;
+    const w=$('#blankWarn'); if(w) w.hidden=true;
+    return;
+  }
+  state.answered=true;
   const ok=i===q.a;
   const btns=[...document.querySelectorAll('.choice')];
   btns.forEach((b,n)=>{
@@ -1036,6 +1078,58 @@ function answer(i){
   $('#barFill').style.width=Math.round((state.idx+1)/state.queue.length*100)+'%';
 }
 
+/* ---------- 시험 모드(마지막에 채점) ---------- */
+function ansEnsure(id){
+  if(!state.ans[id]) state.ans[id]={sel:null};
+  return state.ans[id];
+}
+function renderNav(){
+  const box=$('#under');
+  const last=state.idx>=state.queue.length-1;
+  box.innerHTML='<div class="blankwarn" id="blankWarn" hidden></div>'
+    +'<div class="cardnav">'
+    +'<button class="next prevnav" id="prevBtn" type="button"'+(state.idx===0?' disabled':'')+'>← 이전</button>'
+    +'<button class="next" id="nextBtn" type="button">'+(last?'✅ 채점하기':'다음 →')+'</button>'
+    +'</div>';
+  $('#prevBtn').addEventListener('click',()=>{
+    state.confirmGrade=false;
+    state.idx=Math.max(0,state.idx-1); renderCard();
+  });
+  $('#nextBtn').addEventListener('click',()=>{
+    const last2=state.idx>=state.queue.length-1;
+    if(!last2){ state.confirmGrade=false; state.idx++; renderCard(); return; }
+    const blanks=state.queue.filter(q=>((state.ans[q.id]||{}).sel==null)).length;
+    if(blanks>0 && !state.confirmGrade){
+      state.confirmGrade=true;
+      const w=$('#blankWarn');
+      if(w){ w.hidden=false; w.innerHTML='아직 <b>'+blanks+'문제</b>를 고르지 않았어요. 한 번 더 누르면 그대로 채점할게요.'; }
+      const nb=$('#nextBtn'); if(nb) nb.textContent='그래도 채점하기 ✅';
+      return;
+    }
+    gradeAll();
+  });
+}
+function gradeAll(){
+  const total=state.queue.length;
+  let ok=0; const stats={}; const wrongD=[];
+  state.queue.forEach(q=>{
+    const a=state.ans[q.id]||{};
+    const right=(a.sel===q.a);
+    if(!stats[q.g]) stats[q.g]={n:0,ok:0};
+    stats[q.g].n++;
+    if(right){ ok++; stats[q.g].ok++; }
+    else {
+      wrongD.push({q, pick:(a.sel==null?null:a.sel)});
+      if(!missSet.has(q.id)) missSet.add(q.id);
+    }
+  });
+  saveMiss([...missSet]);
+  state.ok=ok; state.stats=stats;
+  state.wrongDetail=wrongD;
+  state.wrongNow=wrongD.map(d=>d.q);
+  renderResult();
+}
+
 function renderResult(){
   const total=state.queue.length;
   const ok=state.ok;
@@ -1047,7 +1141,13 @@ function renderResult(){
     return '<div class="gbar"><span class="name">'+g+'</span><span class="track"><i style="width:'+p+'%"></i></span><span class="val">'+s.ok+'/'+s.n+'</span></div>';
   }).join('');
   const wrongHtml=state.wrongNow.map(q=>{
-    return '<div class="wcard"><div class="wtop"><span class="wh">'+q.big+'</span><span class="wa">'+q.c[q.a]+'</span></div><p class="we">'+q.e.replace(/<[^>]+>/g,'')+'</p></div>';
+    const d=(state.wrongDetail||[]).filter(x=>x.q===q)[0];
+    const picked=(d && d.pick!=null) ? q.c[d.pick] : '안 골랐어요';
+    return '<div class="wcard"><div class="wtop"><span class="wh">'+q.big+'</span><span class="wa">정답: '+q.c[q.a]+'</span></div>'
+      +'<p class="wpick">내가 고른 답: '+picked+'</p>'
+      +'<p class="we">'+q.e.replace(/<[^>]+>/g,'')+'</p>'
+      +(q.hint?'<p class="fbhint"><span class="tk">💡 기억 힌트</span>'+q.hint+'</p>':'')
+      +'</div>';
   }).join('');
   const msg = pct>=90?'거의 다 맞았어요! 이제 실제 시험도 문제없어요 🎉'
             : pct>=70?'좋아요! 틀린 문제만 한 번 더 풀면 완벽해요 💪'
@@ -1060,8 +1160,9 @@ function renderResult(){
       '<h3>'+msg+'</h3>'+
       '<p class="msg">'+(state.wrongNow.length?('틀린 문제 '+state.wrongNow.length+'개는 자동으로 저장했어요.'):'틀린 문제가 없어요!')+'</p>'+
       (ghtml?'<p class="sectitle">영역별</p><div class="gbars">'+ghtml+'</div>':'')+
-      (state.wrongNow.length?'<p class="sectitle">📌 다시 볼 카드</p><div class="wronglist">'+wrongHtml+'</div>':'')+
+      (state.wrongNow.length?'<p class="sectitle">📌 틀린 문제 · 내가 고른 답과 정답</p><div class="wronglist">'+wrongHtml+'</div>':'')+
       (state.wrongNow.length?'<button class="next" id="retryWrong" type="button">틀린 문제만 다시 풀기 🔁</button>':'')+
+      (state.wrongNow.length?'<button class="next" id="retryCards" type="button" style="margin-top:8px;background:#FFF6D9;color:#7A4E0A;box-shadow:none">🃏 틀린 낱말카드 보기</button>':'')+
       '<button class="next" id="againToday" type="button" style="margin-top:8px;background:#FFF6D9;color:#7A4E0A;box-shadow:none">🎯 오늘 틀린 것 처음부터</button>'+
       '<button class="next" id="again" type="button" style="margin-top:8px;background:#F7F1E7;color:#2D2A32;box-shadow:none">📚 전체 문제 처음부터</button>'+
       '<button class="ghost" id="toNote" type="button">📒 정리 노트 보기</button>'+
@@ -1070,6 +1171,8 @@ function renderResult(){
   $('#pnum').textContent=total+' / '+total;
   const rw=$('#retryWrong');
   if(rw) rw.addEventListener('click',()=>{ state.mode='miss'; document.querySelectorAll('.chip[data-mode]').forEach(c=>c.classList.toggle('on',c.dataset.mode==='miss')); $('#todayBar').classList.remove('on'); buildQueue(); if(!state.queue.length){ renderResult(); return;} renderCard(); });
+  const rc=$('#retryCards');
+  if(rc) rc.addEventListener('click',()=>{ fcState.set='examwrong'; fcState.cat='all'; showTab('cards'); });
   const at=$('#againToday');
   if(at) at.addEventListener('click',()=>{ state.mode='today'; document.querySelectorAll('.chip[data-mode]').forEach(c=>c.classList.toggle('on',c.dataset.mode==='today')); $('#todayBar').classList.add('on'); buildQueue(); renderCard(); });
   $('#again').addEventListener('click',()=>{ state.mode='all'; document.querySelectorAll('.chip[data-mode]').forEach(c=>c.classList.toggle('on',c.dataset.mode==='all')); $('#todayBar').classList.remove('on'); buildQueue(); renderCard(); });
@@ -1092,7 +1195,10 @@ document.addEventListener('keydown',e=>{
     const n=+e.key-1; const btns=document.querySelectorAll('.choice');
     if(btns[n] && !state.answered) btns[n].click();
   }
-  if(e.key==='Enter'){ const b=$('#under .next'); if(b){ e.preventDefault(); b.click(); } }
+  if(e.key==='Enter'){
+    const b=$('#under .cardnav .next') || [...$('#under').children].find(x=>x.classList && x.classList.contains('next'));
+    if(b){ e.preventDefault(); b.click(); }
+  }
 });
 
 /* 탭 */
@@ -1205,9 +1311,22 @@ function fcMissCards(){
   });
   return out;
 }
+function fcExamCards(){
+  const out=[], seen=new Set();
+  (state.wrongDetail||[]).forEach(d=>{
+    String(d.q.big).split(/\s*\/\s*/).forEach(t=>{
+      t=t.trim(); if(!t||seen.has(t)) return;
+      seen.add(t);
+      const c=ALLCARDS.find(x=>x.hj===t) || TODAYFC.find(x=>x.hj===t) || TRICKYCARDS.find(x=>x.hj===t);
+      if(c) out.push(Object.assign({},c,{cat:'방금 시험에서 틀린 것'}));
+    });
+  });
+  return out;
+}
 function fcBase(){
   let list;
-  if(fcState.set==='today') list=TODAYFC.slice();
+  if(fcState.set==='examwrong') list=fcExamCards();
+  else if(fcState.set==='today') list=TODAYFC.slice();
   else if(fcState.set==='tricky'){
     const seen=new Set(), out=[];
     TRICKYCARDS.concat(TODAYFC,fcMissCards()).forEach(c=>{ if(!seen.has(c.key)){ seen.add(c.key); out.push(c); } });
@@ -1268,6 +1387,14 @@ function renderCards(){
     b.classList.toggle('on',on); b.setAttribute('aria-selected',on?'true':'false');
   });
   const catsEl=$('#fcCats');
+  const exBar=$('#fcExamBar');
+  if(fcState.set==='examwrong'){
+    const n=fcExamCards().length;
+    exBar.hidden=false;
+    exBar.innerHTML='🎯 방금 시험에서 틀린 카드 <b>'+n+'장</b>만 보고 있어요 <button type="button" id="fcExamClear">전체 카드 보기</button>';
+    const cl=$('#fcExamClear');
+    if(cl) cl.addEventListener('click',()=>{ fcState.set='all'; fcState.cat='all'; renderCards(); });
+  } else { exBar.hidden=true; exBar.innerHTML=''; }
   if(fcState.set==='all'){ catsEl.hidden=false; catsEl.innerHTML=fcCatsHTML(); }
   else { catsEl.hidden=true; catsEl.innerHTML=''; }
 
@@ -1406,7 +1533,27 @@ $('#shuffleBtn').addEventListener('click',e=>{
   buildQueue(); renderCard();
 });
 
+/* 채점 방식 */
+function syncGradeChips(){
+  document.querySelectorAll('#gradeChips .chip').forEach(b=>{
+    const on=b.dataset.gm===state.gradeMode;
+    b.classList.toggle('on',on);
+    b.setAttribute('aria-pressed',on?'true':'false');
+  });
+}
+document.querySelectorAll('#gradeChips .chip').forEach(b=>{
+  b.addEventListener('click',()=>{
+    const gm=b.dataset.gm;
+    if(gm===state.gradeMode) return;
+    state.gradeMode=gm;
+    try{ localStorage.setItem(GMKEY,gm); }catch(e){}
+    syncGradeChips();
+    buildQueue(); renderCard();
+  });
+});
+
 /* 시작 */
+syncGradeChips();
 counts(); buildQueue(); renderCard(); renderNotes(); renderCards();
 </script>
 </body>
