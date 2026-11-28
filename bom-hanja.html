@@ -1,0 +1,1021 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="theme-color" content="#FFFDF7">
+<meta name="description" content="봄이의 1단계 한자 모의고사 1·2회(100문항)에서 틀린 한자만 모은 큰 낱말카드·객관식 퀴즈·한눈에 정리.">
+<title>봄이 한자 카드 · 1단계 모의고사 1·2회</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='25' x='3' font-size='24'%3E%F0%9F%8C%B8%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&display=swap">
+<style>
+:root{
+  --cream:#FFFDF7; --cream-2:#FAF5EB; --cream-3:#F4EDDF;
+  --butter:#FFF2B2; --butter-deep:#FDE68A; --butter-ink:#8A6A12;
+  --pink:#FFE2EC; --pink-deep:#F9A8D4; --pink-ink:#A23B67;
+  --blue:#E0F2FE; --blue-deep:#93C5FD; --blue-ink:#2C5F8A;
+  --mint:#DCFCE7; --mint-deep:#86EFAC; --mint-ink:#2F6B45;
+  --lilac:#EDE9FE; --lilac-deep:#C4B5FD; --lilac-ink:#5B4B9A;
+  --ink:#2D2A32; --muted:#6B6673; --faint:#9A94A0;
+  --line:rgba(45,42,50,.085); --line-2:rgba(45,42,50,.14);
+  --card:#FFFFFF; --radius:26px; --radius-sm:16px;
+  --shadow-sm:0 2px 8px rgba(122,102,80,.06);
+  --shadow:0 12px 32px -16px rgba(122,102,80,.28), 0 2px 6px rgba(122,102,80,.05);
+  --shadow-lift:0 18px 42px -18px rgba(122,102,80,.35), 0 3px 10px rgba(122,102,80,.06);
+  --ok:#4E9A6A; --ok-soft:#EAF7EE; --bad:#C0554A; --bad-soft:#FDECEA;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; color:var(--ink); background:var(--cream);
+  font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','맑은 고딕',system-ui,'Segoe UI',Roboto,sans-serif;
+  font-size:15px; line-height:1.5; letter-spacing:-.01em; word-break:keep-all; overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  min-height:100vh; padding-bottom:40px;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:
+    radial-gradient(900px 520px at 8% -6%, #EAFBF0 0%, rgba(234,251,240,0) 62%),
+    radial-gradient(760px 480px at 102% 4%, #FFF4D6 0%, rgba(255,244,214,0) 60%),
+    radial-gradient(800px 600px at 50% 108%, #FFEAF1 0%, rgba(255,234,241,0) 62%),
+    var(--cream);
+}
+button{font:inherit; color:inherit; cursor:pointer; border:0; background:none}
+.wrap{max-width:720px; margin:0 auto; padding:20px 16px 0; transition:max-width .22s ease}
+body.flash .wrap{max-width:1200px}
+body.flash .tabs{max-width:600px; margin-left:auto; margin-right:auto}
+
+/* header */
+.brand{display:flex; align-items:center; gap:10px; margin-bottom:14px; flex-wrap:wrap}
+.logo{
+  width:42px; height:42px; border-radius:14px; flex:none; display:grid; place-items:center; font-size:22px;
+  background:linear-gradient(160deg,#E9FBF0,#FFF7DC); border:1px solid rgba(255,255,255,.9);
+  box-shadow:var(--shadow-sm);
+}
+.brand h1{margin:0; font-size:19px; letter-spacing:-.02em; font-weight:800}
+.brand p{margin:2px 0 0; font-size:12.5px; color:var(--muted)}
+.links{margin-left:auto; display:flex; gap:6px; flex-wrap:wrap}
+.home-link{
+  display:inline-flex; align-items:center; gap:5px; padding:7px 12px; border-radius:999px;
+  background:#fff; border:1px solid var(--line); color:var(--muted); font-size:12px; font-weight:700;
+  text-decoration:none; white-space:nowrap; box-shadow:var(--shadow-sm); transition:.16s;
+}
+.home-link:hover{color:var(--ink); border-color:var(--line-2); transform:translateY(-1px)}
+.home-link.mint{color:var(--mint-ink); border-color:#CDEBD7}
+
+.hero{
+  background:linear-gradient(135deg,#EDFBF3 0%,#FFF8E6 55%,#FFEFF5 100%);
+  border:1px solid rgba(255,255,255,.9); border-radius:var(--radius); padding:15px 16px;
+  box-shadow:var(--shadow); margin-bottom:14px; position:relative; overflow:hidden;
+}
+.hero::after{content:"🌸"; position:absolute; right:-4px; bottom:-14px; font-size:70px; opacity:.2; transform:rotate(-8deg)}
+.hero b{display:block; font-size:15px; letter-spacing:-.02em}
+.hero span{display:block; margin-top:4px; font-size:13px; color:var(--muted); max-width:80%}
+.hero span .hn{display:inline; font-style:normal; font-weight:800; color:var(--mint-ink); font-size:13.5px}
+.hero-go{margin-top:11px; padding:9px 14px; border-radius:13px; background:#fff; font-size:12.5px; font-weight:800; box-shadow:var(--shadow-sm); border:1px solid rgba(255,255,255,.9); position:relative; z-index:1; color:var(--mint-ink)}
+
+/* tabs */
+.tabs{display:flex; gap:6px; background:#F5EEE1; padding:5px; border-radius:18px; margin-bottom:14px; box-shadow:inset 0 1px 2px rgba(122,102,80,.06)}
+.tabs button{flex:1; padding:10px 8px; border-radius:14px; font-size:13.5px; font-weight:700; color:var(--muted); transition:.18s}
+.tabs button.on{background:#fff; color:var(--mint-ink); box-shadow:var(--shadow-sm)}
+
+/* chips */
+.modes{display:flex; flex-wrap:wrap; gap:7px; padding:2px 2px 10px}
+.chip{
+  flex:none; display:inline-flex; align-items:center; gap:6px; padding:8px 12px; border-radius:999px;
+  background:#fff; border:1px solid var(--line-2); font-size:12.5px; font-weight:700; color:var(--muted);
+  box-shadow:var(--shadow-sm); transition:.16s; white-space:nowrap;
+}
+.chip .n{font-size:11px; font-weight:800; color:var(--faint)}
+.chip.on{background:var(--mint-ink); border-color:var(--mint-ink); color:#fff}
+.chip.on .n{color:rgba(255,255,255,.72)}
+.chip.miss.on{background:var(--pink-ink); border-color:var(--pink-ink)}
+
+/* progress */
+.prog{display:flex; align-items:center; gap:10px; margin:2px 2px 12px}
+.bar{flex:1; height:9px; border-radius:999px; background:#F0E8DA; overflow:hidden; box-shadow:inset 0 1px 2px rgba(122,102,80,.08)}
+.bar i{display:block; height:100%; width:0; border-radius:999px; background:linear-gradient(90deg,#A7E3BC,#86EFAC,#FFD9E6); transition:width .35s cubic-bezier(.4,0,.2,1)}
+.pnum{font-size:12px; font-weight:800; color:var(--muted); font-variant-numeric:tabular-nums; min-width:58px; text-align:right}
+
+/* quiz card */
+.card{
+  background:var(--card); border:1px solid rgba(255,255,255,.9); border-radius:var(--radius);
+  box-shadow:var(--shadow); padding:16px 16px 18px; position:relative;
+  animation:pop .32s cubic-bezier(.2,.9,.3,1.2);
+}
+@keyframes pop{from{opacity:0; transform:translateY(10px) scale(.985)}to{opacity:1; transform:none}}
+.cardhead{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px}
+.badge{display:inline-flex; align-items:center; gap:5px; padding:5px 11px; border-radius:999px; font-size:11.5px; font-weight:800; background:var(--mint); color:var(--mint-ink)}
+.badge.word{background:var(--butter); color:var(--butter-ink)}
+.star{font-size:12px; color:#E59A2A; font-weight:800}
+.stage{
+  border-radius:20px; padding:15px 12px; margin-bottom:12px; text-align:center;
+  background:linear-gradient(160deg,#F4FCF7,#FFFDF3 70%,#FFF6E7);
+  border:1px solid rgba(134,239,172,.5); position:relative;
+}
+.stage.txt{background:linear-gradient(160deg,#FFFBF4,#FFF1F6); border-color:rgba(249,168,212,.45)}
+.hanja{
+  font-family:'Noto Serif KR','Nanum Myeongjo','Apple SD Gothic Neo',serif;
+  font-weight:900; font-size:clamp(46px,15.5vw,88px); line-height:1.18; letter-spacing:.06em;
+  color:#3B3446; margin:0;
+}
+.hanja.small{font-size:clamp(28px,9vw,46px); letter-spacing:.04em}
+.hanja.htext{font-family:'Pretendard Variable',Pretendard,sans-serif; font-size:clamp(26px,7.6vw,38px); letter-spacing:-.03em; color:#2D2A32; font-weight:900}
+.qtext{margin:0 0 4px; font-size:15.5px; font-weight:700; letter-spacing:-.02em; line-height:1.55}
+.qsub{margin:6px 0 0; font-size:12.5px; color:var(--muted)}
+.hintbtn{display:none; margin:10px auto 0; padding:9px 15px; border-radius:999px; font-size:12.5px; font-weight:800; color:#8A6A12; background:#FFF6D9; border:1.5px dashed #EBCB84}
+.hintbtn.on{display:inline-flex}
+.hintbox{display:none; margin:9px 0 0; padding:11px 13px; border-radius:15px; font-size:13px; font-weight:700; line-height:1.6; color:#5A4A1E; background:#FFFBEF; border:1px solid #F3E3BB; letter-spacing:-.02em}
+.hintbox.on{display:block}
+.choices{display:flex; flex-direction:column; gap:8px}
+.choice{
+  display:flex; align-items:center; gap:10px; width:100%; text-align:left;
+  padding:12px 14px; border-radius:16px; background:#FFFDF9; border:1.5px solid var(--line-2);
+  font-size:14.5px; font-weight:600; line-height:1.45; transition:.14s;
+}
+.choice:hover:not(:disabled){border-color:var(--mint-deep); background:#FBFFFD; transform:translateY(-1px); box-shadow:var(--shadow-sm)}
+.choice:disabled{cursor:default}
+.choice .k{flex:none; width:24px; height:24px; border-radius:9px; display:grid; place-items:center; font-size:12px; font-weight:800; color:var(--muted); background:#F6F0E6}
+.choice .t{flex:1}
+.choice .t .hh{font-family:'Noto Serif KR',serif; font-weight:900; font-size:19px; letter-spacing:.05em}
+.choice .mk{flex:none; font-size:15px; font-weight:900; width:18px; text-align:center}
+.choice.correct{border-color:var(--ok); background:var(--ok-soft)}
+.choice.correct .k{background:#CDEBD7; color:var(--ok)}
+.choice.wrong{border-color:#E8A79F; background:var(--bad-soft)}
+.choice.wrong .k{background:#F8D5CF; color:var(--bad)}
+.choice.dim{opacity:.5}
+.fb{margin-top:14px; border-radius:18px; padding:14px 15px; display:none; animation:pop .26s ease}
+.fb.show{display:block}
+.fb.ok{background:linear-gradient(160deg,#EFFAF2,#E6F6EC); border:1px solid #CDEBD7}
+.fb.no{background:linear-gradient(160deg,#FFF3F0,#FFECEA); border:1px solid #F6D5CF}
+.fb h4{margin:0 0 6px; font-size:14.5px; font-weight:800; display:flex; align-items:center; gap:6px}
+.fb.ok h4{color:#2F6B45}
+.fb.no h4{color:#A6452F}
+.fb p{margin:0; font-size:13.5px; line-height:1.62; color:#4A4450}
+.fb p .h{font-family:'Noto Serif KR',serif; font-weight:700}
+.fbhint{margin-top:9px !important; padding:10px 12px; border-radius:13px; background:rgba(255,255,255,.86); font-size:13px !important; font-weight:700; color:#5A4A1E !important}
+.fbhint .tk{display:inline-block; font-size:11px; font-weight:800; color:#8A6A12; background:#FFF0C9; border-radius:7px; padding:2px 7px; margin-right:6px; vertical-align:1px}
+.next{
+  margin-top:12px; width:100%; padding:14px; border-radius:16px; font-size:15px; font-weight:800;
+  background:var(--ink); color:#fff; box-shadow:var(--shadow); transition:.16s;
+  display:flex; align-items:center; justify-content:center; gap:7px;
+}
+.next:hover{transform:translateY(-1px); box-shadow:var(--shadow-lift)}
+.ghost{width:100%; padding:12px; border-radius:16px; font-size:13.5px; font-weight:800; background:#F7F1E7; color:var(--muted); margin-top:8px}
+
+/* result */
+.result{background:#fff; border-radius:var(--radius); box-shadow:var(--shadow); padding:22px 18px; text-align:center; animation:pop .3s ease}
+.ring{width:132px; height:132px; margin:0 auto 14px; border-radius:50%; display:grid; place-items:center; background:conic-gradient(#86EFAC var(--deg,0deg), #F3EBDD 0); position:relative}
+.ring::before{content:""; position:absolute; inset:11px; border-radius:50%; background:#fff; box-shadow:inset 0 2px 8px rgba(122,102,80,.08)}
+.ring div{position:relative; text-align:center}
+.ring b{display:block; font-size:30px; font-weight:900; letter-spacing:-.03em; line-height:1.1}
+.ring span{font-size:11.5px; color:var(--muted); font-weight:700}
+.result h3{margin:0 0 4px; font-size:18px; letter-spacing:-.02em}
+.result .msg{margin:0 0 16px; font-size:13.5px; color:var(--muted)}
+.gbars{text-align:left; display:flex; flex-direction:column; gap:9px; margin:0 0 16px}
+.gbar{display:flex; align-items:center; gap:9px; font-size:12.5px}
+.gbar .name{width:76px; flex:none; font-weight:800; color:var(--muted)}
+.gbar .track{flex:1; height:8px; border-radius:999px; background:#F3EBDD; overflow:hidden}
+.gbar .track i{display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,#A7E3BC,#86EFAC)}
+.gbar .val{width:42px; text-align:right; font-weight:800; font-variant-numeric:tabular-nums; color:var(--muted)}
+.wronglist{text-align:left; display:flex; flex-direction:column; gap:8px; margin-bottom:16px; max-height:340px; overflow:auto}
+.wcard{border:1px solid var(--line-2); border-radius:16px; padding:11px 13px; background:#FFFDF9}
+.wcard .wtop{display:flex; align-items:center; gap:9px}
+.wcard .wh{font-family:'Noto Serif KR',serif; font-weight:900; font-size:22px; letter-spacing:.04em}
+.wcard .wa{font-size:12.5px; font-weight:800; color:var(--ok)}
+.wcard .we{margin:5px 0 0; font-size:12px; color:var(--muted); line-height:1.5}
+.sectitle{text-align:left; margin:0 0 9px; font-size:13px; font-weight:800; color:var(--muted)}
+
+/* note */
+.note-head{margin:0 2px 12px}
+.note-head h2{margin:0 0 4px; font-size:17px; letter-spacing:-.02em}
+.note-head p{margin:0; font-size:12.5px; color:var(--muted)}
+.note{background:#fff; border-radius:var(--radius); box-shadow:var(--shadow); padding:15px 15px 8px; margin-bottom:12px; border:1px solid rgba(255,255,255,.9)}
+.note.hot{background:linear-gradient(170deg,#FFF6F2,#FFFDF9 60%); border:1px solid #FBDCD3}
+.note h3{margin:0 0 3px; font-size:14.5px; font-weight:800; display:flex; align-items:center; gap:7px}
+.note h3 .cnt{font-size:11px; font-weight:800; color:var(--faint); background:#F6F0E6; padding:2px 7px; border-radius:999px}
+.note .tip{margin:0 0 10px; font-size:12px; color:var(--muted); line-height:1.5}
+.row{display:flex; align-items:flex-start; gap:11px; padding:9px 2px; border-top:1px solid var(--line)}
+.row:first-of-type{margin-top:6px}
+.row .hj{flex:none; min-width:52px; font-family:'Noto Serif KR',serif; font-weight:900; font-size:23px; letter-spacing:.02em; color:#3B3446; line-height:1.3}
+.row .sm{flex:1; min-width:0}
+.row .hm{font-size:13.5px; font-weight:800; letter-spacing:-.01em}
+.row .hm em{font-style:normal; color:var(--pink-ink)}
+.row .mn{font-size:12px; color:var(--muted); margin-top:1px; line-height:1.45}
+.row.flag{background:linear-gradient(90deg,#FFF7EE,#FFFDF9); border-radius:12px; border-top-color:transparent}
+.row.flag .hj{color:#B4552F}
+.row .pin{flex:none; font-size:11px; font-weight:800; color:#B4552F; background:#FFE8DE; padding:2px 7px; border-radius:999px; margin-top:4px}
+.footnote{text-align:center; font-size:11.5px; color:var(--faint); margin:18px 0 4px; line-height:1.6}
+
+/* flashcards */
+.fchead{margin:0 2px 11px}
+.fchead h2{margin:0 0 3px; font-size:17px; letter-spacing:-.02em}
+.fchead p{margin:0; font-size:12.5px; color:var(--muted)}
+.fc-mode{display:grid; grid-template-columns:1fr 1fr; gap:6px; background:#F2EADA; padding:6px; border-radius:999px; margin:0 auto 10px; max-width:640px; box-shadow:inset 0 1px 3px rgba(122,102,80,.1)}
+.fc-mode-btn{display:flex; align-items:center; justify-content:center; gap:5px; padding:11px 4px; border-radius:999px; font-size:14.5px; font-weight:800; color:#6B6673; letter-spacing:-.03em; min-height:48px; transition:.18s; -webkit-tap-highlight-color:transparent}
+.fc-mode-btn .em{font-size:17px; line-height:1}
+.fc-mode-btn.on{background:#fff; color:#2F6B45; box-shadow:0 7px 16px -9px rgba(122,102,80,.55), inset 0 0 0 1.5px #CDEBD7}
+.fc-mode-btn[data-fcmode="hide"].on{color:#A23B67; box-shadow:0 7px 16px -9px rgba(122,102,80,.55), inset 0 0 0 1.5px #FFD3E4}
+.fc-switch{display:grid; grid-template-columns:1fr 1fr; gap:6px; background:#F2EADA; padding:6px; border-radius:22px; margin-bottom:11px; box-shadow:inset 0 1px 3px rgba(122,102,80,.09)}
+.fc-tab{position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; padding:13px 6px; border-radius:17px; font-size:14.5px; font-weight:800; color:#6B6673; line-height:1.2; letter-spacing:-.02em; transition:.18s; min-height:62px; background:rgba(255,255,255,.45)}
+.fc-tab .n{font-size:11.5px; font-weight:800; color:var(--faint); font-variant-numeric:tabular-nums}
+.fc-tab.on{background:#fff; color:var(--ink); box-shadow:0 8px 18px -10px rgba(122,102,80,.45)}
+.fc-tab[data-set="miss"].on{background:linear-gradient(165deg,#FFF8FB,#FFE5EF); color:#A23B67; box-shadow:0 10px 20px -12px rgba(249,168,212,.95)}
+.fc-tab[data-set="miss"].on .n{color:#A23B67}
+.fc-tab[data-set="all"].on{background:linear-gradient(165deg,#F4FCF7,#DBF6E5); color:#2F6B45; box-shadow:0 10px 20px -12px rgba(134,239,172,.95)}
+.fc-tab[data-set="all"].on .n{color:#2F6B45}
+.fc-tab.on::after{content:""; position:absolute; inset:0; border-radius:17px; border:2px solid #FFD3E4; pointer-events:none}
+.fc-tab[data-set="all"].on::after{border-color:#B9EDCB}
+.fc-prog{background:#fff; border-radius:20px; padding:12px 14px; box-shadow:var(--shadow-sm); margin-bottom:11px; display:flex; flex-direction:column; gap:9px}
+.fc-prow{display:flex; align-items:center; gap:7px; font-size:12.5px; font-weight:800; color:var(--muted)}
+.fc-prow b{color:var(--ink); font-size:13px}
+.fc-prow .pt{margin-left:auto; font-variant-numeric:tabular-nums; color:var(--ink)}
+.fc-prow .pc{font-variant-numeric:tabular-nums; color:var(--ok); min-width:38px; text-align:right}
+.fc-bar{height:15px; border-radius:999px; background:#EDF3EC; overflow:hidden; box-shadow:inset 0 1px 3px rgba(80,110,90,.14)}
+.fc-bar i{display:block; height:100%; width:0; border-radius:999px; background:repeating-linear-gradient(45deg,#8AD7A5 0 9px,#6FCB91 9px 18px); transition:width .45s cubic-bezier(.4,0,.2,1)}
+.fc-ctl{display:flex; align-items:center; gap:10px; flex-wrap:wrap; font-size:12px; font-weight:700; color:var(--muted)}
+.fc-ctl label{display:inline-flex; align-items:center; gap:6px; cursor:pointer; padding:2px 0}
+.fc-ctl input{width:17px; height:17px; accent-color:#4E9A6A; margin:0}
+.fc-reset{margin-left:auto; font-size:11.5px; font-weight:800; color:#8A8391; background:#F6F0E6; padding:6px 10px; border-radius:999px}
+.fc-cats{display:flex; gap:6px; overflow-x:auto; padding:0 2px 11px; scrollbar-width:none}
+.fc-cats::-webkit-scrollbar{display:none}
+.fc-cats[hidden]{display:none}
+.fc-cats button{flex:none; padding:7px 11px; border-radius:999px; background:#fff; border:1px solid var(--line-2); font-size:12px; font-weight:700; color:var(--muted); white-space:nowrap; box-shadow:var(--shadow-sm)}
+.fc-cats button.on{background:var(--ink); border-color:var(--ink); color:#fff}
+.fcgrid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; padding-bottom:34px; align-items:stretch}
+.fc{position:relative; display:flex; border-radius:24px; border:2px solid rgba(255,255,255,.9); background:linear-gradient(168deg,#FFF9EA,#FBEED0); color:#8A6A12; box-shadow:0 12px 24px -18px rgba(122,102,80,.6), inset 0 1px 0 rgba(255,255,255,.75); min-height:clamp(198px,50vw,244px); transition:transform .16s ease, box-shadow .16s ease}
+.fc.c1{background:linear-gradient(168deg,#FFF9EA,#FBEED0); color:#8A6A12}
+.fc.c2{background:linear-gradient(168deg,#E6F8EC,#D2F0DE); color:#2F6B45}
+.fc.c3{background:linear-gradient(168deg,#FFE8F0,#FFD8E6); color:#A23B67}
+.fc.c4{background:linear-gradient(168deg,#FFF8CB,#FFEFAE); color:#8A6A12}
+.fc:hover{transform:translateY(-2px); box-shadow:0 18px 30px -20px rgba(122,102,80,.65)}
+.fc:focus-within{box-shadow:0 18px 30px -20px rgba(122,102,80,.65), 0 0 0 3px rgba(134,239,172,.5)}
+.fc-front{flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; width:100%; padding:9px 8px 8px; border-radius:22px; text-align:center; -webkit-tap-highlight-color:transparent}
+.fc-top{width:100%; display:flex; align-items:center; gap:5px; min-height:26px; padding-right:34px}
+.fc-num{width:23px; height:23px; flex:none; border-radius:50%; display:grid; place-items:center; font-size:11px; font-weight:800; background:rgba(255,255,255,.85); color:inherit; box-shadow:0 1px 3px rgba(0,0,0,.07); font-variant-numeric:tabular-nums}
+.fc-hot{font-size:12px; line-height:1; opacity:.85}
+.fc.done{box-shadow:0 10px 22px -18px rgba(78,154,106,.55), inset 0 0 0 2px rgba(126,201,150,.55)}
+.fc.done .fc-num{background:rgba(78,154,106,.16); color:#2F6B45}
+.fc.done .fc-hot{display:none}
+.fc-check{position:absolute; top:7px; right:7px; z-index:3; width:32px; height:32px; border-radius:50%; display:grid; place-items:center; font-size:14px; font-weight:900; color:#ADA6B2; background:rgba(255,255,255,.82); box-shadow:0 1px 4px rgba(0,0,0,.1), inset 0 0 0 1.5px rgba(122,102,80,.18); transition:.15s; -webkit-tap-highlight-color:transparent}
+.fc-check:hover{color:#4E9A6A; box-shadow:0 2px 7px rgba(0,0,0,.12), inset 0 0 0 1.5px rgba(78,154,106,.45)}
+.fc-check.on{color:#fff; background:#4E9A6A; box-shadow:0 2px 7px rgba(78,154,106,.4), inset 0 0 0 1.5px #4E9A6A}
+.fc-hj{font-family:'Noto Serif KR','Nanum Myeongjo',serif; font-weight:900; font-size:clamp(40px,12vw,58px); line-height:1.06; letter-spacing:.02em; color:#3B3446; margin:auto 0; padding:5px 0 7px}
+.fc-hj.l3{font-size:clamp(28px,8.6vw,44px)}
+.fc-hj.l4{font-size:clamp(21px,6.6vw,34px); letter-spacing:0}
+.fc-band{width:100%; display:flex; flex-direction:column; align-items:center; gap:0; background:#fff; border-radius:15px; padding:8px 9px 7px; box-shadow:0 4px 12px -8px rgba(90,70,50,.5), inset 0 0 0 1px rgba(255,255,255,.9)}
+.fc-hm{font-size:clamp(20px,5vw,22px); font-weight:800; color:#1e1b18; line-height:1.22; letter-spacing:-.035em; word-break:keep-all}
+.fc-mn{display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; margin-top:1px; font-size:12px; font-weight:700; color:#6B6673; line-height:1.3; letter-spacing:-.02em}
+.fc-tap{display:none; font-size:12.5px; font-weight:800; color:#8A8391; padding:2px 0; letter-spacing:-.02em}
+.fcgrid.mask .fc-hm,.fcgrid.mask .fc-mn{display:none}
+.fcgrid.mask .fc-tap{display:block}
+.fcgrid.mask .fc-band{padding:12px 9px 11px}
+.fc-empty{grid-column:1/-1; background:#fff; border-radius:22px; padding:28px 18px; text-align:center; font-size:14px; font-weight:800; color:var(--muted); line-height:1.7; box-shadow:var(--shadow-sm)}
+.fc-empty span{font-size:12px; font-weight:600; color:var(--faint)}
+
+/* spotlight */
+.spot{position:fixed; inset:0; z-index:90; display:grid; place-items:center; padding:12px; background:rgba(48,36,26,.5); -webkit-backdrop-filter:blur(7px); backdrop-filter:blur(7px); animation:spotFade .16s ease}
+.spot[hidden]{display:none}
+.spot-card{position:relative; width:100%; max-width:560px; max-height:min(94vh,780px); overflow:auto; -webkit-overflow-scrolling:touch; background:linear-gradient(172deg,#FFFDF7 0%,#F2FBF5 100%); border-radius:30px; padding:22px 18px 14px; text-align:center; box-shadow:0 34px 70px -30px rgba(50,35,20,.75), 0 0 0 1px rgba(255,255,255,.9); animation:spotPop .2s cubic-bezier(.2,.9,.3,1.2)}
+.spot-x{position:absolute; top:11px; right:11px; width:38px; height:38px; border-radius:50%; display:grid; place-items:center; font-size:15px; font-weight:800; color:#8A8391; background:#F4EEE4; box-shadow:inset 0 0 0 1px rgba(122,102,80,.12); z-index:2}
+.spot-meta{display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:7px; padding:0 40px; min-height:24px}
+.spot-cat{font-size:11.5px; font-weight:800; color:#2F6B45; background:#DCFCE7; border-radius:999px; padding:3px 10px; letter-spacing:-.02em}
+.spot-idx{font-size:11.5px; font-weight:800; color:#9A94A0; font-variant-numeric:tabular-nums}
+.spot-hj{font-family:'Noto Serif KR',serif; font-weight:900; font-size:clamp(66px,17vw,126px); line-height:1.04; color:#2D2A32; letter-spacing:.02em; margin:6px 0 2px}
+.spot-hj.l3{font-size:clamp(52px,13vw,96px)}
+.spot-hj.l4{font-size:clamp(34px,9.4vw,70px); letter-spacing:0}
+.spot-hm{font-size:clamp(26px,6.6vw,40px); font-weight:900; color:#1e1b18; letter-spacing:-.035em; line-height:1.22; margin:2px 0 0; word-break:keep-all}
+.spot-mn{font-size:clamp(15px,4vw,19px); font-weight:700; color:#5A5460; margin:9px 0 0; letter-spacing:-.02em; line-height:1.45; word-break:keep-all}
+.spot-ex{margin:8px 0 0; font-size:11.5px; font-weight:700; color:#9A94A0}
+.spot-tip{margin:15px 0 0; text-align:left; font-size:clamp(14px,3.8vw,16.5px); font-weight:600; line-height:1.62; color:#3B3446; background:#fff; border-radius:16px; padding:13px 14px; box-shadow:0 4px 14px -10px rgba(90,70,50,.65), inset 0 0 0 1px rgba(122,102,80,.08); letter-spacing:-.02em; word-break:keep-all}
+.spot-tip .tk{display:inline-block; font-size:11px; font-weight:800; color:#8A6A12; background:#FFF0C9; border-radius:7px; padding:2px 7px; margin-right:6px; vertical-align:2px; letter-spacing:-.01em}
+.spot-acts{display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:8px; margin-top:14px}
+.spot-nav{padding:13px 11px; border-radius:15px; font-size:14px; font-weight:800; color:#6B6673; background:#fff; box-shadow:var(--shadow-sm), inset 0 0 0 1px rgba(122,102,80,.1); white-space:nowrap}
+.spot-nav[disabled]{opacity:.35}
+.spot-done{padding:13px 8px; border-radius:15px; font-size:15.5px; font-weight:900; color:#2F6B45; background:#EAF7EE; box-shadow:inset 0 0 0 1.5px #CDEBD7; letter-spacing:-.03em}
+.spot-done.on{background:#4E9A6A; color:#fff; box-shadow:0 10px 22px -12px rgba(78,154,106,.95), inset 0 0 0 1.5px #4E9A6A}
+.spot-close{width:100%; margin-top:7px; padding:11px; border-radius:14px; font-size:13px; font-weight:800; color:#8A8391; letter-spacing:-.02em}
+@keyframes spotFade{from{opacity:0}to{opacity:1}}
+@keyframes spotPop{from{opacity:0; transform:translateY(10px) scale(.96)}to{opacity:1; transform:none}}
+body.spot-open{overflow:hidden}
+
+@media (min-width:520px){
+  .fcgrid{gap:13px}
+  .fc-switch,.fc-prog,.fc-mode{max-width:620px; margin-left:auto; margin-right:auto}
+}
+@media (min-width:760px){
+  .wrap{padding-top:34px; max-width:820px}
+  .brand h1{font-size:22px}
+  .hero{padding:20px 24px}
+  .hero::after{font-size:96px; bottom:-22px}
+  .card{padding:22px 24px 24px}
+  .stage{padding:26px 18px; margin-bottom:18px}
+  .qtext{font-size:17px}
+  .choice{padding:15px 17px; font-size:15.5px}
+  .result{padding:28px 30px}
+  .note{padding:20px 20px 10px}
+  .row{padding:11px 2px}
+  .row .hj{font-size:26px; min-width:64px}
+  .fcgrid{grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px}
+  .fc{min-height:254px}
+  .fc-tab{font-size:14px; min-height:66px}
+  .fc-hj{font-size:60px}
+  .fc-hj.l3{font-size:46px}
+  .fc-hj.l4{font-size:36px}
+  .fc-hm{font-size:22px}
+  .fc-mn{font-size:13px}
+  .fc-check{width:34px; height:34px; font-size:15px}
+  .spot-card{padding:28px 26px 18px}
+  .spot-acts{gap:10px}
+  .spot-nav{font-size:15px; padding:14px 14px}
+  .spot-done{font-size:16.5px; padding:14px 10px}
+}
+@media (min-width:1000px){
+  .fcgrid{grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px}
+  .fc{min-height:272px}
+  .fc-hj{font-size:66px}
+  .fc-hj.l4{font-size:38px}
+  .fc-hm{font-size:23px}
+  .spot-hj{font-size:clamp(96px,12vw,140px)}
+}
+@media (max-width:520px){
+  .tabs button{font-size:11.5px; padding:10px 3px; letter-spacing:-.03em}
+  .hero span{max-width:100%}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="brand">
+    <div class="logo" aria-hidden="true">🌸</div>
+    <div>
+      <h1>봄이 한자 카드</h1>
+      <p>1단계 한자 · 모의고사 1·2회 100문항</p>
+    </div>
+    <div class="links">
+      <a class="home-link mint" href="bom-study.html">← 봄이 공부</a>
+      <a class="home-link" href="index.html?me=bom">← 대시보드</a>
+    </div>
+  </header>
+
+  <div class="hero">
+    <b>봄아, 시험에서 틀린 한자만 모았어! 🌱</b>
+    <span>틀린 카드 <i class="hn" id="heroMissN">21</i>장만 먼저 보고, 다 외우면 전체 <i class="hn" id="heroAllN">88</i>장에 도전해 봐. 카드를 누르면 한 장씩 크게 넘겨 볼 수 있어.</span>
+    <button class="hero-go" id="heroCards" type="button">🃏 틀린 낱말카드 바로 보기 →</button>
+  </div>
+
+  <nav class="tabs" role="tablist">
+    <button id="tabCard" class="on" role="tab" aria-selected="true" type="button">🃏 큰 낱말카드</button>
+    <button id="tabQuiz" role="tab" aria-selected="false" type="button">📝 객관식 퀴즈</button>
+    <button id="tabNote" role="tab" aria-selected="false" type="button">📖 한눈에 정리</button>
+  </nav>
+
+  <!-- ===== 큰 낱말카드 ===== -->
+  <section id="cardView">
+    <div class="fchead">
+      <h2>🃏 큰 낱말카드</h2>
+      <p>뜻이 카드마다 크게 보여요. 카드를 누르면 한 장씩 크게 넘기며 볼 수 있어요.</p>
+    </div>
+
+    <div class="fc-mode" role="group" aria-label="뜻 표시 방식">
+      <button class="fc-mode-btn on" data-fcmode="show" type="button" aria-pressed="true"><span class="em">👀</span> 뜻 바로 보기</button>
+      <button class="fc-mode-btn" data-fcmode="hide" type="button" aria-pressed="false"><span class="em">🙈</span> 가리고 외우기</button>
+    </div>
+
+    <div class="fc-switch" role="tablist" aria-label="낱말카드 범위">
+      <button class="fc-tab on" data-set="miss" role="tab" aria-selected="true">🎯 틀린·헷갈린 것 <span class="n" id="fcNMiss">0</span></button>
+      <button class="fc-tab" data-set="all" role="tab" aria-selected="false">📚 전체 한자·단어 <span class="n" id="fcNAll">0</span></button>
+    </div>
+
+    <div class="fc-prog">
+      <div class="fc-prow"><b>🌸 외운 카드</b><span class="pt" id="fcProgText">0 / 0</span><span class="pc" id="fcPct">0%</span></div>
+      <div class="fc-bar"><i id="fcBarFill"></i></div>
+      <div class="fc-ctl">
+        <label><input type="checkbox" id="fcHide"> 외운 카드 숨기기</label>
+        <button class="fc-reset" id="fcReset" type="button">체크 초기화</button>
+      </div>
+    </div>
+
+    <div class="fc-cats" id="fcCats" hidden></div>
+    <div class="fcgrid" id="fcgrid"></div>
+  </section>
+
+  <!-- ===== 객관식 퀴즈 ===== -->
+  <section id="quizView" hidden>
+    <div class="modes">
+      <button class="chip miss on" data-mode="miss" type="button">🎯 틀린 것 집중 <span class="n" id="nMiss"></span></button>
+      <button class="chip" data-mode="all" type="button">📚 전체 모의고사 1·2회 <span class="n" id="nAll"></span></button>
+      <button class="chip" id="shuffleBtn" type="button" aria-pressed="false">🔀 순서 섞기</button>
+    </div>
+    <p class="qsub" id="modeNote" style="margin:0 2px 10px">모의고사 1·2회에서 틀린 것만 모았어요.</p>
+
+    <div class="prog">
+      <div class="bar"><i id="barFill"></i></div>
+      <span class="pnum" id="pnum">0 / 0</span>
+    </div>
+
+    <article class="card" id="card">
+      <div class="cardhead">
+        <span class="badge" id="badge">한자</span>
+        <span class="star" id="star"></span>
+      </div>
+      <div class="stage" id="stage">
+        <p class="hanja" id="hanja">父</p>
+      </div>
+      <p class="qtext" id="qtext"></p>
+      <button class="hintbtn" id="hintBtn" type="button">💡 기억 힌트 보기</button>
+      <div class="hintbox" id="hintBox"></div>
+      <div class="choices" id="choices"></div>
+      <div class="fb" id="fb"></div>
+    </article>
+    <div id="under"></div>
+  </section>
+
+  <!-- ===== 한눈에 정리 ===== -->
+  <section id="noteView" hidden>
+    <div class="note-head">
+      <h2>📖 한눈에 정리</h2>
+      <p>모의고사 1·2회에 나온 한자를 뜻끼리 모았어요. <b>주황색 줄</b>은 봄이가 틀렸거나 헷갈린 것이에요.</p>
+    </div>
+    <div id="notes"></div>
+    <p class="footnote">
+      봄이 1단계 한자 · 모의고사 1·2회 100문항에서 뽑은 <span id="noteTotal">0</span>장<br>
+      외운 표시는 이 기기(브라우저)에만 저장돼요 · 검색 노출 비공개 페이지예요.
+    </p>
+  </section>
+
+</div>
+
+<!-- ===== 카드 한 장 크게 ===== -->
+<div class="spot" id="spot" hidden>
+  <div class="spot-card" role="dialog" aria-modal="true" aria-labelledby="spotHj">
+    <button class="spot-x" id="spotX" type="button" aria-label="닫기">✕</button>
+    <div class="spot-meta"><span class="spot-cat" id="spotCat"></span><span class="spot-idx" id="spotIdx"></span></div>
+    <div class="spot-hj" id="spotHj"></div>
+    <div class="spot-hm" id="spotHm"></div>
+    <p class="spot-mn" id="spotMn"></p>
+    <p class="spot-ex" id="spotEx"></p>
+    <p class="spot-tip"><span class="tk">이렇게 외워요</span><span id="spotTip"></span></p>
+    <div class="spot-acts">
+      <button class="spot-nav" id="spotPrev" type="button">‹ 이전</button>
+      <button class="spot-done" id="spotDone" type="button">외웠어요!</button>
+      <button class="spot-nav" id="spotNext" type="button">다음 ›</button>
+    </div>
+    <button class="spot-close" id="spotClose" type="button">닫기</button>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   데이터 — 1단계 모의고사 1·2회 (총 100문항) 채점본에서 뽑음
+   miss:true = 시험지에서 틀렸거나 ★·메모로 표시된 것
+   ========================================================= */
+const SEC = {
+  people:{t:'사람과 가족', em:'👨‍👩‍👧', tip:'가족을 부르는 말과 사람을 나타내는 한자예요.'},
+  num:{t:'숫자', em:'🔢', tip:'하나·둘·셋 … 숫자를 나타내는 한자예요.'},
+  nature:{t:'자연과 땅', em:'🌿', tip:'산·물·불·흙처럼 자연을 나타내는 한자예요. 요일의 앞 글자도 여기 있어요.'},
+  animal:{t:'동물', em:'🐟', tip:'동물을 나타내는 한자예요.'},
+  body:{t:'몸', em:'🙋', tip:'몸의 부분을 나타내는 한자예요.'},
+  etc:{t:'그 밖의 한자', em:'✨', tip:'시험에 꼭 나온 나머지 한자예요.'},
+  word:{t:'한자어(단어)', em:'📚', tip:'두 글자 이상이 모여 만들어진 단어예요. 통째로 읽는 소리를 외워요.'}
+};
+
+const SINGLE = [
+/* --- 사람과 가족 --- */
+{hj:'父',hm:'아비 부',mn:'아버지 · 父母(부모)',tip:'아버지의 수염을 그린 모양이에요. 父母는 <b>부모</b>!',sec:'people',ex:'모1 1번 / 모2 13번'},
+{hj:'母',hm:'어미 모',mn:'어머니 · 父母(부모)',tip:'가슴에 점 두 개가 있는 모양이에요. 父(부)와 짝꿍!',sec:'people',ex:'모1 2번 / 모2 4번'},
+{hj:'女',hm:'계집 녀',mn:'여자 · 女子(여자)',tip:'★ 엄마 메모 “여자 녀”. 봄이가 모1에서 <b>오</b>, 모2에서 <b>남</b>이라고 했어요. 여자 = <b>녀</b>!',sec:'people',miss:true,ex:'모1 11번 / 모2 7번'},
+{hj:'子',hm:'아들 자',mn:'아들·아이 · 女子(여자)',tip:'어린아이가 팔을 벌린 모양이에요. 女子는 여자!',sec:'people',ex:'모1 12번 / 모2 8번'},
+{hj:'人',hm:'사람 인',mn:'사람 · 人口(인구)',tip:'걸어가는 사람의 옆모습을 그렸어요.',sec:'people',ex:'모1 13번'},
+{hj:'己',hm:'몸 기',mn:'자기 · 自己(자기)',tip:'내 몸을 뜻해요. 自(스스로 자)와 함께 <b>자기</b>!',sec:'people',ex:'모1 4번'},
+{hj:'身',hm:'몸 신',mn:'몸 · 自身(자신) · 心身(심신)',tip:'사람의 몸을 그린 글자예요. 自身 = 자신!',sec:'people',ex:'모2 10번'},
+{hj:'臣',hm:'신하 신',mn:'신하 · 臣下(신하)',tip:'임금을 바라보며 고개 숙인 신하의 모양이에요. “신하”만 쓰지 말고 <b>신</b>까지!',sec:'people',miss:true,ex:'모1 32번 / 모2 47번'},
+{hj:'夫',hm:'지아비 부',mn:'남편 · 夫人(부인) · 夫婦(부부)',tip:'★ 엄마가 별표한 글자! 大(큰 대)에 획 하나를 더하면 <b>지아비 부</b>.',sec:'people',miss:true,ex:'모1 50번 / 모2 25번'},
+{hj:'老',hm:'늙을 로',mn:'늙은이 · 老人(노인)',tip:'허리가 굽은 늙은이 모양이에요. 읽을 때는 <b>노</b>! (로 X)',sec:'people',miss:true,ex:'모2 3번 / 모2 27번'},
+/* --- 숫자 --- */
+{hj:'一',hm:'한 일',mn:'하나 · 一生(일생)',tip:'가로선 하나면 <b>한 일</b>.',sec:'num',ex:'모의고사 보기'},
+{hj:'二',hm:'두 이',mn:'둘 · 二月(이월)',tip:'선 두 개! 一보다 하나 많아요.',sec:'num',ex:'모2 1번'},
+{hj:'三',hm:'석 삼',mn:'셋 · 三三五五(삼삼오오)',tip:'선 세 개! 회갑은 아니에요.',sec:'num',ex:'모1 18번'},
+{hj:'四',hm:'넉 사',mn:'넷 · 四足(사족)',tip:'네모 안에 사람 다리 여덟 개를 그린 모양이에요.',sec:'num',ex:'모1 38번'},
+{hj:'五',hm:'다섯 오',mn:'다섯 · 五月(오월)',tip:'가운데를 X자로 가로지른 모양이에요.',sec:'num',ex:'모1 20번 / 모2 20·21번'},
+{hj:'六',hm:'여섯 육',mn:'여섯 · 六月(유월)',tip:'여섯은 <b>육</b>! 앞에 자음이 오면 “륙”으로 소리 나요.',sec:'num',ex:'모1 7번 / 모2 48번'},
+{hj:'八',hm:'여덟 팔',mn:'여덟 · 十八(십팔)',tip:'아래로 벌어진 모양이에요.',sec:'num',ex:'모2 18번'},
+{hj:'九',hm:'아홉 구',mn:'아홉 · 九日(구일)',tip:'<b>구</b>! “거”로 읽지 않아요.',sec:'num',miss:true,ex:'모2 41번'},
+{hj:'十',hm:'열 십',mn:'열 · 十八(십팔) · 十점',tip:'가로선 하나에 세로선 하나!',sec:'num',ex:'모1 8번 / 모2 22번'},
+/* --- 자연과 땅 --- */
+{hj:'山',hm:'뫼 산',mn:'산 · 山川(산천) · 山羊(산양)',tip:'봉우리 세 개가 솟은 모양!',sec:'nature',ex:'모1 9번 / 모2 24번'},
+{hj:'川',hm:'내 천',mn:'내(시내) · 山川(산천)',tip:'물이 흐르는 세 줄기예요.',sec:'nature',ex:'모1 10번'},
+{hj:'水',hm:'물 수',mn:'물 · 生水(생수) · 水曜日',tip:'가운데 줄기가 굽은 물줄기! 수요일의 <b>수</b>.',sec:'nature',ex:'모1 17번 / 모2 5번'},
+{hj:'火',hm:'불 화',mn:'불 · 火田(화전) · 火曜日',tip:'불꽃이 타오르는 모양! 화요일의 <b>화</b>.',sec:'nature',ex:'모1 34번 / 모2 50번'},
+{hj:'土',hm:'흙 토',mn:'흙 · 土曜日',tip:'땅 위에 흙이 쌓인 모양! 토요일의 <b>토</b>.',sec:'nature',ex:'모1 33번 / 모2 11·36번'},
+{hj:'石',hm:'돌 석',mn:'돌 · 石工(석공)',tip:'절벽(厂) 아래 돌(口)이 있는 모양이에요.',sec:'nature',ex:'모1 36번 / 모2 34번'},
+{hj:'田',hm:'밭 전',mn:'밭 · 火田(화전)',tip:'밭의 두둑길이 십자로 나 있어요.',sec:'nature',ex:'모2 33번'},
+{hj:'木',hm:'나무 목',mn:'나무 · 木手(목수) · 木曜日',tip:'줄기·가지·뿌리! 목요일의 <b>목</b>.',sec:'nature',ex:'모1 19번 / 모2 6번'},
+{hj:'禾',hm:'벼 화',mn:'벼',tip:'벼 이삭이 고개를 숙인 모양이에요.',sec:'nature',ex:'모1 47번'},
+{hj:'金',hm:'쇠 금',mn:'쇠·돈 · 金曜日',tip:'흙(土) 속에서 캐내는 쇠! 금요일의 <b>금</b>.',sec:'nature',ex:'모1 22번 / 모2 37번'},
+{hj:'白',hm:'흰 백',mn:'흰 · 白米(백미)',tip:'해(日) 위에 빛 한 점을 찍으면 하얗다!',sec:'nature',ex:'모1 21번 / 모2 26번'},
+{hj:'米',hm:'쌀 미',mn:'쌀 · 白米(백미)',tip:'벼알이 흩어진 모양이에요.',sec:'nature',ex:'모2 26번'},
+{hj:'生',hm:'날 생',mn:'나다·살다 · 生水(생수)',tip:'새싹이 땅 위로 올라오는 모양!',sec:'nature',ex:'모2 40번'},
+{hj:'門',hm:'문 문',mn:'문 · 大門(대문)',tip:'양쪽으로 열리는 문의 모양이에요.',sec:'nature',ex:'모2 23번'},
+/* --- 동물 --- */
+{hj:'魚',hm:'물고기 어',mn:'물고기 · 大魚(대어)',tip:'비늘과 지느러미를 그린 모양이에요.',sec:'animal',ex:'모1 14번 / 모2 32번'},
+{hj:'犬',hm:'개 견',mn:'개',tip:'개가 꼬리를 흔드는 모양이에요.',sec:'animal',ex:'모1 46번 / 모2 15번'},
+{hj:'馬',hm:'말 마',mn:'말 · 牛馬(우마)',tip:'말의 갈기와 네 다리를 그렸어요. 소는 牛!',sec:'animal',ex:'모2 14·16번'},
+{hj:'牛',hm:'소 우',mn:'소 · 牛馬(우마)',tip:'소의 뿔과 귀를 그린 모양이에요.',sec:'animal',ex:'모2 17번'},
+{hj:'羊',hm:'양 양',mn:'양 · 羊毛(양모)',tip:'양의 뿔과 털을 그렸어요.',sec:'animal',ex:'모2 19번'},
+/* --- 몸 --- */
+{hj:'手',hm:'손 수',mn:'손 · 木手(목수)',tip:'손가락 다섯 개를 펼친 모양이에요.',sec:'body',ex:'모2 28번'},
+{hj:'足',hm:'발 족',mn:'발 · 四足·不足',tip:'발과 정강이를 그린 글자예요.',sec:'body',ex:'모1 29번 / 모2 29번'},
+{hj:'耳',hm:'귀 이',mn:'귀 · 耳目(이목)',tip:'귀 모양 그대로예요!',sec:'body',ex:'모2 42번'},
+{hj:'目',hm:'눈 목',mn:'눈 · 耳目(이목)',tip:'눈을 옆으로 눕힌 모양이에요.',sec:'body',ex:'모2 42번'},
+{hj:'心',hm:'마음 심',mn:'마음 · 心身(심신)',tip:'심장 모양을 그렸어요.',sec:'body',ex:'모2 38번'},
+{hj:'首',hm:'머리 수',mn:'머리',tip:'머리와 눈, 그리고 목까지 그렸어요.',sec:'body',ex:'모1 31번 / 모2 31번'},
+{hj:'毛',hm:'털 모',mn:'털',tip:'털 한 올이 바람에 날리는 모양이에요.',sec:'body',ex:'모2 46번'},
+/* --- 그 밖의 한자 --- */
+{hj:'自',hm:'스스로 자',mn:'스스로 · 自己·自身',tip:'코(自)를 가리키며 “나”라고 했어요. <b>전</b>도 <b>백</b>도 아니고 <b>자</b>!',sec:'etc',miss:true,ex:'모1 3번 / 모2 9번'},
+{hj:'示',hm:'보일 시',mn:'보이다',tip:'제단 위에 제물을 올린 모양 → 신에게 “보이다”. <b>보일 시</b>!',sec:'etc',miss:true,ex:'모1 37번'},
+{hj:'豆',hm:'콩 두',mn:'콩',tip:'콩을 담는 제기 모양이에요.',sec:'etc',ex:'모1 28번'},
+{hj:'非',hm:'아닐 비',mn:'아니다',tip:'새의 날개가 서로 등지는 모양 = 아니다!',sec:'etc',ex:'모1 30번 / 모2 30번'},
+{hj:'力',hm:'힘 력',mn:'힘',tip:'★ 엄마가 별표한 글자! 밭 갈 때 쓰는 쟁기 모양에서 나온 <b>힘</b>.',sec:'etc',miss:true,ex:'모1 48번'},
+{hj:'大',hm:'큰 대',mn:'크다 · 大魚·大門',tip:'팔을 벌린 사람 = 크다!',sec:'etc',ex:'모1 49번 / 모2 23번'},
+{hj:'工',hm:'장인 공',mn:'장인 · 石工(석공)',tip:'자와 곱자를 그린 글자 = 솜씨 좋은 사람!',sec:'etc',ex:'모2 35번'},
+{hj:'刀',hm:'칼 도',mn:'칼',tip:'칼날이 휜 모양이에요.',sec:'etc',ex:'모2 49번'},
+{hj:'言',hm:'말씀 언',mn:'말 · 言',tip:'입(口) 위로 말이 나오는 모양이에요.',sec:'etc',ex:'모1 15번'},
+{hj:'王',hm:'임금 왕',mn:'임금',tip:'하늘·땅·사람을 꿰뚫는 세 줄기 위에 임금님이 계세요.',sec:'etc',ex:'모1 35번'},
+{hj:'前',hm:'앞 전',mn:'앞 · 前後(전후)',tip:'★ 엄마 메모 “앞 전”. 全(온전할 전)과 소리가 같아요!',sec:'etc',miss:true,ex:'엄마 메모'},
+{hj:'不',hm:'아닐 부',mn:'아니다 · 不足(부족) · 身土不二',tip:'아래로 뻗은 뿌리를 그어 “아니다”를 나타내요.',sec:'etc',ex:'모1 44번 / 모2 44번'}
+];
+
+const WORDS = [
+{hj:'父母',hm:'부모',mn:'아버지와 어머니',tip:'父(아비 부) + 母(어미 모)',ex:'모1 1·2번 / 모2 13·4번'},
+{hj:'自己',hm:'자기',mn:'자기 자신',tip:'自(스스로 자) + 己(몸 기)',ex:'모1 3·4번'},
+{hj:'自身',hm:'자신',mn:'자기 몸, 자기',tip:'自(스스로 자) + 身(몸 신)',ex:'모1·2 답안'},
+{hj:'女子',hm:'여자',mn:'여자',tip:'女(계집 <b>녀</b>) + 子(아들 자). “남자”가 아니에요!',ex:'모1 11·12번 / 모2 7·8번',miss:true},
+{hj:'人口',hm:'인구',mn:'사람의 수',tip:'人(사람 인) + 口(입 구)',ex:'모1 24번 / 모2 45번'},
+{hj:'山羊',hm:'산양',mn:'산에서 사는 양',tip:'山(뫼 산) + 羊(양 양)',ex:'모1 23번'},
+{hj:'牛馬',hm:'우마',mn:'소와 말',tip:'牛(소 우) + 馬(말 마). “우마”로 읽어요.',ex:'모1 25번 / 모2 43번',miss:true},
+{hj:'羊毛',hm:'양모',mn:'양의 털',tip:'羊(양 양) + 毛(털 모)',ex:'모1 27번'},
+{hj:'木手',hm:'목수',mn:'나무로 물건을 만드는 사람',tip:'木(나무 목) + 手(손 수)',ex:'모1 26번'},
+{hj:'大魚',hm:'대어',mn:'큰 물고기',tip:'大(큰 대) + 魚(물고기 어). 시험지에 “① 큰 대 ② 물고기 어”라고 적혀 있었어요!',ex:'모1 45번',miss:true},
+{hj:'大門',hm:'대문',mn:'큰 문',tip:'大(큰 대) + 門(문 문)',ex:'모2 23번'},
+{hj:'山川',hm:'산천',mn:'산과 내',tip:'山(뫼 산) + 川(내 천)',ex:'모1 9·10번 / 모2 24번'},
+{hj:'夫人',hm:'부인',mn:'남의 아내를 높여 이르는 말',tip:'夫(지아비 부) + 人(사람 인). “노인”과 바꿔 쓰지 않기!',ex:'모2 25번',miss:true},
+{hj:'老人',hm:'노인',mn:'나이 든 사람',tip:'老(늙을 <b>로</b>) + 人(사람 인). “부인”과 헷갈리지 않기!',ex:'모2 27번',miss:true},
+{hj:'白米',hm:'백미',mn:'흰쌀',tip:'白(흰 백) + 米(쌀 미)',ex:'모2 26번'},
+{hj:'夫婦',hm:'부부',mn:'남편과 아내',tip:'夫(지아비 부) + 婦(아내 부)',ex:'모1 40번'},
+{hj:'火田',hm:'화전',mn:'불을 놓아 만든 밭',tip:'火(불 화) + 田(밭 전)',ex:'모1 41번'},
+{hj:'不足',hm:'부족',mn:'모자람',tip:'不(아닐 부) + 足(발 족)',ex:'모1 44번 / 모2 44번'},
+{hj:'石工',hm:'석공',mn:'돌을 다루는 장인',tip:'石(돌 석) + 工(장인 공)',ex:'모1 43번 / 모2 35번'},
+{hj:'四足',hm:'사족',mn:'네 발 / 사족을 못 쓰다 = 무슨 일에 혹하여 꼼짝 못함',tip:'四(넉 사) + 足(발 족). ‘사족을 못 쓰다’는 <b>꼼짝 못함</b>이에요.',ex:'모1 38번',miss:true},
+{hj:'三三五五',hm:'삼삼오오',mn:'서너 명 또는 대여섯 명이 모여 다님',tip:'三(석 삼) + 五(다섯 오). 사람이 흩어져 모여 다니는 모습!',ex:'모1 39번',miss:true},
+{hj:'心身',hm:'심신',mn:'몸과 마음',tip:'心(마음 심) + 身(몸 신) = 마음과 몸, 곧 <b>심신</b>!',ex:'모2 38번',miss:true},
+{hj:'身土不二',hm:'신토불이',mn:'자기 땅에서 나는 농산물이 자기 몸에 좋음',tip:'身(몸 신) + 土(흙 토) + 不二(둘이 아님) → 내 땅에서 난 것이 내 몸에 좋다!',ex:'모2 39번',miss:true},
+{hj:'生水',hm:'생수',mn:'샘에서 솟아 나오는 맑은 물',tip:'生(날 생) + 水(물 수). “샘에서 솟아 나오는 맑은 물”이에요.',ex:'모2 40번',miss:true},
+{hj:'九日',hm:'구일',mn:'아흐레, 9일',tip:'九(아홉 <b>구</b>) + 日(날 일). “구월”이 아니라 <b>구일</b>!',ex:'모2 41번',miss:true},
+{hj:'耳目',hm:'이목',mn:'귀와 눈 (이목을 끌다)',tip:'耳(귀 이) + 目(눈 목). “이모”가 아니라 <b>이목</b>!',ex:'모2 42번',miss:true},
+{hj:'一生',hm:'일생',mn:'한평생',tip:'一(한 일) + 生(날 생)',ex:'모의고사 보기'},
+{hj:'十八',hm:'십팔',mn:'열여덟',tip:'十(열 십) + 八(여덟 팔)',ex:'모2 18번'},
+{hj:'五月',hm:'오월',mn:'다섯째 달',tip:'五(다섯 오) + 月(달 월)',ex:'모2 21번'},
+{hj:'五千',hm:'오천',mn:'다섯 천',tip:'五(다섯 오) + 千(일천 천)',ex:'모2 20번'},
+{hj:'二月',hm:'이월',mn:'둘째 달',tip:'二(두 이) + 月(달 월)',ex:'모2 1·2번'}
+];
+
+const CARDS = [];
+SINGLE.forEach((c,i)=>CARDS.push(Object.assign({id:'h'+i, kind:'single'}, c)));
+WORDS.forEach((c,i)=>CARDS.push(Object.assign({id:'w'+i, kind:'word', sec:'word', miss:!!c.miss}, c)));
+const MISS = CARDS.filter(c=>c.miss);
+const BY_ID = {};
+CARDS.forEach(c=>{ BY_ID[c.id]=c; });
+
+const stripTags = s=>String(s||'').replace(/<[^>]+>/g,'');
+const esc = s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const $ = s=>document.querySelector(s);
+const shuffle = a=>{ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; };
+
+/* =========================================================
+   큰 낱말카드
+   ========================================================= */
+const FCKEY='bomHanjaDone_v1', FCMODE='bomHanjaMode_v1';
+let fcDone=new Set((()=>{try{const v=JSON.parse(localStorage.getItem(FCKEY)||'[]');return Array.isArray(v)?v:[]}catch(e){return []}})());
+function fcSaveDone(){ try{ localStorage.setItem(FCKEY, JSON.stringify([...fcDone])); }catch(e){} }
+const fcState={set:'miss', cat:'all', hide:false, mode:(()=>{try{return localStorage.getItem(FCMODE)==='hide'?'hide':'show'}catch(e){return 'show'}})()};
+let fcVisible=[], spotI=0, spotDirty=false;
+
+function fcBase(){
+  let list = fcState.set==='miss' ? MISS.slice() : CARDS.slice();
+  if(fcState.set==='all' && fcState.cat!=='all') list=list.filter(c=>c.sec===fcState.cat);
+  return list;
+}
+function fcLen(c){ const n=Array.from(c.hj).length; return n<=2?'':(n===3?'l3':n===4?'l4':'l5'); }
+
+function fcCardHTML(c,i){
+  const done=fcDone.has(c.id);
+  return '<article class="fc c'+(i%4+1)+(done?' done':'')+'" data-k="'+esc(c.id)+'" data-i="'+i+'">'
+    + '<button class="fc-front" type="button" aria-label="'+esc(c.hj)+' 크게 보기">'
+      + '<span class="fc-top"><span class="fc-num">'+(i+1)+'</span>'+(c.miss?'<span class="fc-hot" aria-hidden="true">🔥</span>':'')+'</span>'
+      + '<span class="fc-hj '+fcLen(c)+'">'+esc(c.hj)+'</span>'
+      + '<span class="fc-band">'
+        + '<span class="fc-hm">'+esc(c.hm)+'</span>'
+        + (c.mn?'<span class="fc-mn">'+esc(c.mn)+'</span>':'')
+        + '<span class="fc-tap">👆 눌러서 뜻 보기</span>'
+      + '</span>'
+    + '</button>'
+    + '<button class="fc-check'+(done?' on':'')+'" type="button" data-k="'+esc(c.id)+'" aria-pressed="'+(done?'true':'false')+'" aria-label="'+esc(c.hj)+' 외웠어요 표시">✓</button>'
+  + '</article>';
+}
+function fcCatsHTML(){
+  const cats=['all'].concat(Object.keys(SEC));
+  return cats.map(k=>{
+    const s=SEC[k];
+    const label = k==='all' ? '전체' : (s.em+' '+s.t);
+    const n = k==='all' ? CARDS.length : CARDS.filter(c=>c.sec===k).length;
+    return '<button type="button" data-cat="'+k+'"'+(fcState.cat===k?' class="on"':'')+'>'+label+' <span style="opacity:.55; font-weight:800">'+n+'</span></button>';
+  }).join('');
+}
+function fcProgress(){
+  const base=fcBase();
+  const doneN=base.filter(c=>fcDone.has(c.id)).length;
+  const pct=base.length?Math.round(doneN/base.length*100):0;
+  $('#fcProgText').textContent=doneN+' / '+base.length;
+  $('#fcPct').textContent=pct+'%';
+  $('#fcBarFill').style.width=pct+'%';
+  return base;
+}
+function renderCards(){
+  $('#fcNMiss').textContent=MISS.length;
+  $('#fcNAll').textContent=CARDS.length;
+  document.querySelectorAll('.fc-tab').forEach(b=>{
+    const on=b.dataset.set===fcState.set;
+    b.classList.toggle('on',on); b.setAttribute('aria-selected',on?'true':'false');
+  });
+  const catsEl=$('#fcCats');
+  if(fcState.set==='all'){ catsEl.hidden=false; catsEl.innerHTML=fcCatsHTML(); }
+  else { catsEl.hidden=true; catsEl.innerHTML=''; }
+
+  const base=fcProgress();
+  const list = fcState.hide ? base.filter(c=>!fcDone.has(c.id)) : base;
+  fcVisible=list;
+  const grid=$('#fcgrid');
+  grid.classList.toggle('mask', fcState.mode==='hide');
+  document.querySelectorAll('.fc-mode-btn').forEach(b=>{
+    const on=b.dataset.fcmode===fcState.mode;
+    b.classList.toggle('on',on); b.setAttribute('aria-pressed',on?'true':'false');
+  });
+  if(!list.length){
+    grid.innerHTML='<div class="fc-empty">'+(fcState.hide
+      ? '🎉 외운 카드를 다 숨겼어요!<br><span>“외운 카드 숨기기”를 끄면 다시 볼 수 있어요.</span>'
+      : '보여 줄 카드가 없어요.')+'</div>';
+  } else {
+    grid.innerHTML=list.map((c,i)=>fcCardHTML(c,i)).join('');
+  }
+}
+
+/* ---- 카드 한 장 크게 ---- */
+const spotEl=$('#spot');
+function spotDoneBtn(){
+  const c=fcVisible[spotI]; if(!c) return;
+  const done=fcDone.has(c.id), b=$('#spotDone');
+  b.classList.toggle('on',done);
+  b.textContent=done?'외웠어요 ✓':'외웠어요!';
+  b.setAttribute('aria-pressed',done?'true':'false');
+}
+function spotShow(i){
+  if(!fcVisible.length) return;
+  spotI=Math.max(0,Math.min(fcVisible.length-1,i));
+  const c=fcVisible[spotI];
+  const hj=$('#spotHj');
+  hj.textContent=c.hj;
+  hj.className='spot-hj '+fcLen(c);
+  $('#spotHm').textContent=c.hm;
+  const mn=$('#spotMn'); mn.textContent=c.mn||''; mn.hidden=!c.mn;
+  const ex=$('#spotEx'); ex.textContent=c.ex?('출제 · '+c.ex):''; ex.hidden=!c.ex;
+  $('#spotTip').innerHTML=c.tip||'훈과 음을 소리 내어 세 번 읽어 봐요.';
+  $('#spotCat').textContent=SEC[c.sec]?SEC[c.sec].em+' '+SEC[c.sec].t:'한자';
+  $('#spotIdx').textContent=(spotI+1)+' / '+fcVisible.length;
+  spotDoneBtn();
+  $('#spotPrev').disabled=spotI===0;
+  $('#spotNext').disabled=spotI===fcVisible.length-1;
+  const sc=document.querySelector('.spot-card'); if(sc) sc.scrollTop=0;
+}
+function openSpot(i){
+  spotShow(i);
+  spotEl.hidden=false;
+  document.body.classList.add('spot-open');
+  $('#spotX').focus({preventScroll:true});
+}
+function closeSpot(){
+  if(spotEl.hidden) return;
+  spotEl.hidden=true;
+  document.body.classList.remove('spot-open');
+  if(spotDirty){ spotDirty=false; renderCards(); return; }
+  const f=document.querySelector('#fcgrid .fc[data-i="'+spotI+'"] .fc-front');
+  if(f) f.focus({preventScroll:true});
+}
+$('#spotX').addEventListener('click',closeSpot);
+$('#spotClose').addEventListener('click',closeSpot);
+spotEl.addEventListener('click',e=>{ if(e.target===spotEl) closeSpot(); });
+$('#spotPrev').addEventListener('click',()=>spotShow(spotI-1));
+$('#spotNext').addEventListener('click',()=>spotShow(spotI+1));
+$('#spotDone').addEventListener('click',()=>{ const c=fcVisible[spotI]; if(c) fcToggleDone(c.id); });
+document.addEventListener('keydown',e=>{
+  if(spotEl.hidden) return;
+  if(e.key==='Escape'){ e.preventDefault(); closeSpot(); }
+  else if(e.key==='ArrowLeft'){ e.preventDefault(); spotShow(spotI-1); }
+  else if(e.key==='ArrowRight'){ e.preventDefault(); spotShow(spotI+1); }
+});
+function fcToggleDone(k){
+  const on=!fcDone.has(k);
+  if(on) fcDone.add(k); else fcDone.delete(k);
+  fcSaveDone();
+  document.querySelectorAll('.fc').forEach(el=>{
+    if(el.dataset.k!==k) return;
+    el.classList.toggle('done',on);
+    const b=el.querySelector('.fc-check');
+    if(b){ b.classList.toggle('on',on); b.setAttribute('aria-pressed',on?'true':'false'); }
+  });
+  fcProgress(); spotDoneBtn();
+  if(fcState.hide && on){ if(!spotEl.hidden){ spotDirty=true; } else { setTimeout(renderCards,520); } }
+}
+$('#fcgrid').addEventListener('click',e=>{
+  const ck=e.target.closest('.fc-check');
+  if(ck){ e.preventDefault(); fcToggleDone(ck.dataset.k); return; }
+  const fr=e.target.closest('.fc-front');
+  if(fr){ openSpot(+fr.closest('.fc').dataset.i); }
+});
+document.querySelectorAll('.fc-mode-btn').forEach(b=>{
+  b.addEventListener('click',()=>{
+    fcState.mode=(b.dataset.fcmode==='hide')?'hide':'show';
+    try{ localStorage.setItem(FCMODE, fcState.mode); }catch(e){}
+    renderCards();
+  });
+});
+document.querySelectorAll('.fc-tab').forEach(b=>{
+  b.addEventListener('click',()=>{ fcState.set=b.dataset.set; fcState.cat='all'; renderCards(); });
+});
+$('#fcHide').addEventListener('change',e=>{ fcState.hide=e.target.checked; renderCards(); });
+$('#fcReset').addEventListener('click',()=>{
+  if(!fcDone.size) return;
+  if(confirm('체크한 “외웠어요”를 모두 지울까요?')){ fcDone=new Set(); fcSaveDone(); renderCards(); }
+});
+$('#fcCats').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-cat]'); if(!b) return;
+  fcState.cat=b.dataset.cat; renderCards();
+});
+
+/* =========================================================
+   객관식 퀴즈
+   ========================================================= */
+const singleHms = SINGLE.map(c=>c.hm);
+const singleHjs = SINGLE.map(c=>c.hj);
+const wordHms = WORDS.map(c=>c.hm);
+
+function pickOptions(pool, answer, n){
+  const set=[answer];
+  const cand=shuffle(pool.filter(x=>x!==answer));
+  for(const x of cand){ if(set.length>=n) break; if(!set.includes(x)) set.push(x); }
+  return shuffle(set);
+}
+function mkQ(c, kind){
+  if(kind==='read'){ /* 한자어 독음 */
+    const opts=pickOptions(wordHms, c.hm, 4);
+    return {card:c, kind, stage:c.hj, stageCls:'hanja '+fcLen(c), badge:'한자어 독음',
+      q:'다음 한자어의 독음으로 알맞은 것은?', opts, ans:c.hm};
+  }
+  if(kind==='find'){ /* 훈·음 → 한자 */
+    const opts=pickOptions(singleHjs, c.hj, 4);
+    return {card:c, kind, stage:c.hm, stageCls:'hanja htext', badge:'한자 찾기', stageIsText:true,
+      q:'다음 훈과 음에 알맞은 한자를 고르세요.', opts, ans:c.hj, optsAreHanja:true};
+  }
+  /* 훈·음 고르기 */
+  const opts=pickOptions(singleHms, c.hm, 4);
+  return {card:c, kind:'mean', stage:c.hj, stageCls:'hanja '+fcLen(c), badge:'훈과 음',
+    q:'다음 한자의 훈(뜻)과 음(소리)으로 알맞은 것은?', opts, ans:c.hm};
+}
+function buildQuestions(mode){
+  const base = mode==='miss' ? MISS.slice() : CARDS.slice();
+  const list=[];
+  base.forEach((c,i)=>{
+    if(c.kind==='word'){ list.push(mkQ(c,'read')); return; }
+    list.push(mkQ(c, i%3===2?'find':'mean'));
+  });
+  return list;
+}
+const quizState={mode:'miss', queue:[], idx:0, answered:false, ok:0, wrongNow:[], shuffle:false, stats:{}};
+
+function qBadge(q){ return q.badge; }
+function renderQuiz(){
+  const q=quizState.queue[quizState.idx];
+  const cardEl=$('#card');
+  if(!q){ renderResult(); return; }
+  quizState.answered=false;
+  cardEl.style.display='';
+  $('#under').innerHTML='';
+  const badge=$('#badge'); badge.textContent=qBadge(q);
+  badge.className='badge'+(q.card.kind==='word'?' word':'');
+  $('#star').textContent=q.card.miss?'⭐ 다시 볼 문제':'';
+  const stage=$('#stage');
+  stage.className='stage'+(q.stageIsText?' txt':'');
+  const big=$('#hanja');
+  big.className=q.stageCls;
+  big.textContent=q.stage;
+  $('#qtext').textContent=q.q;
+  const hb=$('#hintBtn'), hx=$('#hintBox');
+  if(q.card.tip){ hb.classList.add('on'); hb.textContent='💡 기억 힌트 보기'; hx.classList.remove('on'); hx.innerHTML='💡 '+q.card.tip; }
+  else { hb.classList.remove('on'); hx.classList.remove('on'); hx.innerHTML=''; }
+
+  const keys=['①','②','③','④','⑤','⑥'];
+  const box=$('#choices'); box.innerHTML='';
+  q.opts.forEach((txt,i)=>{
+    const b=document.createElement('button');
+    b.className='choice'; b.type='button';
+    b.innerHTML='<span class="k">'+keys[i]+'</span><span class="t">'+(q.optsAreHanja?('<span class="hh">'+esc(txt)+'</span>'):esc(txt))+'</span><span class="mk"></span>';
+    b.addEventListener('click',()=>answerQuiz(i));
+    box.appendChild(b);
+  });
+  const fb=$('#fb'); fb.className='fb'; fb.innerHTML='';
+  $('#barFill').style.width=Math.round(quizState.idx/quizState.queue.length*100)+'%';
+  $('#pnum').textContent=(quizState.idx+1)+' / '+quizState.queue.length;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function answerQuiz(i){
+  if(quizState.answered) return;
+  quizState.answered=true;
+  const q=quizState.queue[quizState.idx];
+  const ok=q.opts[i]===q.ans;
+  const btns=[...document.querySelectorAll('.choice')];
+  btns.forEach((b,n)=>{
+    b.disabled=true;
+    if(q.opts[n]===q.ans){ b.classList.add('correct'); b.querySelector('.mk').textContent='O'; }
+    else if(n===i){ b.classList.add('wrong'); b.querySelector('.mk').textContent='X'; }
+    else b.classList.add('dim');
+  });
+  const g=q.card.kind==='word'?'한자어':SEC[q.card.sec].t;
+  if(!quizState.stats[g]) quizState.stats[g]={n:0,ok:0};
+  quizState.stats[g].n++;
+  if(ok){ quizState.ok++; quizState.stats[g].ok++; }
+  else quizState.wrongNow.push({q, chosen:q.opts[i]});
+
+  const c=q.card;
+  const fb=$('#fb');
+  fb.className='fb show '+(ok?'ok':'no');
+  fb.innerHTML='<h4>'+(ok?'⭕ 정답이에요!':'❌ 아쉬워요!')+'</h4>'
+    + (ok?'':'<p style="margin-bottom:8px">정답은 <b>'+esc(q.ans)+'</b> 이에요. (봄이가 고른 것: '+esc(q.opts[i])+')</p>')
+    + '<p><span class="h">'+esc(c.hj)+'</span> = <b>'+esc(c.hm)+'</b>'+(c.mn?' — '+esc(c.mn):'')+'</p>'
+    + (c.ex?'<p style="margin-top:6px;font-size:12px;color:#8A8391">출제 · '+esc(c.ex)+'</p>':'');
+  const next=document.createElement('button');
+  next.className='next'; next.type='button';
+  next.innerHTML=(quizState.idx+1>=quizState.queue.length)?'결과 보기 ✨':'다음 문제 →';
+  next.addEventListener('click',()=>{ quizState.idx++; if(quizState.idx>=quizState.queue.length) renderResult(); else renderQuiz(); });
+  $('#under').innerHTML=''; $('#under').appendChild(next);
+  next.focus({preventScroll:true});
+  const r=fb.getBoundingClientRect();
+  if(r.bottom>window.innerHeight-16) fb.scrollIntoView({behavior:'smooth', block:'center'});
+  $('#barFill').style.width=Math.round((quizState.idx+1)/quizState.queue.length*100)+'%';
+}
+function renderResult(){
+  const total=quizState.queue.length, ok=quizState.ok;
+  const pct=total?Math.round(ok/total*100):0;
+  $('#card').style.display='none';
+  const ghtml=Object.keys(quizState.stats).map(g=>{
+    const s=quizState.stats[g], p=Math.round(s.ok/s.n*100);
+    return '<div class="gbar"><span class="name">'+g+'</span><span class="track"><i style="width:'+p+'%"></i></span><span class="val">'+s.ok+'/'+s.n+'</span></div>';
+  }).join('');
+  const wrongHtml=quizState.wrongNow.map(w=>{
+    const c=w.q.card;
+    return '<div class="wcard"><div class="wtop"><span class="wh">'+esc(c.hj)+'</span><span class="wa">'+esc(c.hm)+'</span></div><p class="we">'+esc(c.mn||'')+' · 봄이 답: '+esc(w.chosen)+'</p></div>';
+  }).join('');
+  const msg = pct>=90?'거의 다 맞았어요! 이제 진짜 시험도 문제없어 🎉'
+            : pct>=70?'좋아요! 틀린 카드만 한 번 더 보면 완벽해 💪'
+            : pct>=40?'절반 넘게 왔어요. 큰 낱말카드로 한 번 더 보고 와요 🌱'
+            : '괜찮아요, 틀린 낱말카드부터 천천히 보고 다시 해 봐요 🌸';
+  const box=$('#under');
+  box.innerHTML=''
+    + '<div class="result">'
+      + '<div class="ring" style="--deg:'+(pct*3.6)+'deg"><div><b>'+ok+'<span style="font-size:15px;color:#9A94A0">/'+total+'</span></b><span>'+pct+'점</span></div></div>'
+      + '<h3>'+msg+'</h3>'
+      + '<p class="msg">'+(quizState.wrongNow.length?('틀린 문제 '+quizState.wrongNow.length+'개는 아래에 모아 두었어요.'):'틀린 문제가 없어요!')+'</p>'
+      + (ghtml?'<p class="sectitle">영역별</p><div class="gbars">'+ghtml+'</div>':'')
+      + (quizState.wrongNow.length?'<p class="sectitle">📌 다시 볼 카드</p><div class="wronglist">'+wrongHtml+'</div>':'')
+      + (quizState.wrongNow.length?'<button class="next" id="retryWrong" type="button">틀린 문제만 다시 풀기 🔁</button>':'')
+      + '<button class="next" id="againMiss" type="button" style="margin-top:8px;background:#FFF6D9;color:#7A4E0A;box-shadow:none">🎯 틀린 것 집중 처음부터</button>'
+      + '<button class="next" id="againAll" type="button" style="margin-top:8px;background:#F7F1E7;color:#2D2A32;box-shadow:none">📚 전체 처음부터</button>'
+      + '<button class="ghost" id="toCards" type="button">🃏 큰 낱말카드 보기</button>'
+    + '</div>';
+  $('#barFill').style.width='100%';
+  $('#pnum').textContent=total+' / '+total;
+  const rw=$('#retryWrong');
+  if(rw) rw.addEventListener('click',()=>{
+    quizState.queue=quizState.wrongNow.map(w=>w.q);
+    quizState.idx=0; quizState.ok=0; quizState.wrongNow=[]; quizState.stats={};
+    renderQuiz();
+  });
+  $('#againMiss').addEventListener('click',()=>setQuizMode('miss'));
+  $('#againAll').addEventListener('click',()=>setQuizMode('all'));
+  $('#toCards').addEventListener('click',()=>showTab('cards'));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function setQuizMode(m){
+  quizState.mode=m;
+  document.querySelectorAll('.chip[data-mode]').forEach(c=>c.classList.toggle('on',c.dataset.mode===m));
+  $('#modeNote').textContent = m==='miss'
+    ? '모의고사 1·2회에서 틀린 것만 모았어요.'
+    : '모의고사 1·2회에 나온 한자·단어를 모두 모았어요.';
+  quizState.queue=buildQuestions(m);
+  if(quizState.shuffle) quizState.queue=shuffle(quizState.queue);
+  quizState.idx=0; quizState.ok=0; quizState.wrongNow=[]; quizState.stats={};
+  renderQuiz();
+}
+document.querySelectorAll('.chip[data-mode]').forEach(c=>{
+  c.addEventListener('click',()=>setQuizMode(c.dataset.mode));
+});
+$('#shuffleBtn').addEventListener('click',e=>{
+  quizState.shuffle=!quizState.shuffle;
+  e.currentTarget.classList.toggle('on',quizState.shuffle);
+  e.currentTarget.setAttribute('aria-pressed',quizState.shuffle?'true':'false');
+  setQuizMode(quizState.mode);
+});
+$('#hintBtn').addEventListener('click',()=>{
+  const b=$('#hintBtn'), x=$('#hintBox');
+  const show=!x.classList.contains('on');
+  x.classList.toggle('on',show);
+  b.textContent=show?'💡 힌트 접기':'💡 기억 힌트 보기';
+});
+document.addEventListener('keydown',e=>{
+  if($('#quizView').hidden) return;
+  if(/^[1-6]$/.test(e.key)){
+    const n=+e.key-1, b=document.querySelectorAll('.choice');
+    if(b[n] && !quizState.answered) b[n].click();
+  }
+  if(e.key==='Enter'){ const b=$('#under .next'); if(b){ e.preventDefault(); b.click(); } }
+});
+
+/* =========================================================
+   한눈에 정리
+   ========================================================= */
+function renderNotes(){
+  const order=['people','num','nature','animal','body','etc','word'];
+  let n=0;
+  $('#notes').innerHTML=order.map(k=>{
+    const s=SEC[k], items=CARDS.filter(c=>c.sec===k);
+    if(!items.length) return '';
+    const rows=items.map(c=>{
+      n++;
+      return '<div class="row'+(c.miss?' flag':'')+'">'
+        + '<div class="hj">'+esc(c.hj)+'</div>'
+        + '<div class="sm"><div class="hm">'+esc(c.hm)+'</div>'+(c.mn?'<div class="mn">'+esc(c.mn)+(c.ex?' · '+esc(c.ex):'')+'</div>':'')+'</div>'
+        + (c.miss?'<span class="pin">틀림</span>':'')
+      + '</div>';
+    }).join('');
+    return '<section class="note">'
+      + '<h3><span>'+s.em+'</span> '+s.t+' <span class="cnt">'+items.length+'</span></h3>'
+      + '<p class="tip">'+s.tip+'</p>'+rows+'</section>';
+  }).join('');
+  $('#noteTotal').textContent=n;
+}
+
+/* =========================================================
+   탭
+   ========================================================= */
+function showTab(which){
+  const cards=which==='cards', quiz=which==='quiz', note=which==='note';
+  $('#cardView').hidden=!cards;
+  $('#quizView').hidden=!quiz;
+  $('#noteView').hidden=!note;
+  $('#tabCard').classList.toggle('on',cards);
+  $('#tabQuiz').classList.toggle('on',quiz);
+  $('#tabNote').classList.toggle('on',note);
+  $('#tabCard').setAttribute('aria-selected',cards?'true':'false');
+  $('#tabQuiz').setAttribute('aria-selected',quiz?'true':'false');
+  $('#tabNote').setAttribute('aria-selected',note?'true':'false');
+  document.body.classList.toggle('flash',cards);
+  document.querySelector('.hero').style.display=cards?'':'none';
+  if(cards) renderCards();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+$('#tabCard').addEventListener('click',()=>showTab('cards'));
+$('#tabQuiz').addEventListener('click',()=>showTab('quiz'));
+$('#tabNote').addEventListener('click',()=>showTab('note'));
+$('#heroCards').addEventListener('click',()=>{ fcState.set='miss'; fcState.cat='all'; showTab('cards'); });
+
+/* 시작 */
+$('#nMiss').textContent=MISS.length;
+$('#nAll').textContent=CARDS.length;
+$('#heroMissN').textContent=MISS.length;
+$('#heroAllN').textContent=CARDS.length;
+document.body.classList.add('flash');
+quizState.queue=buildQuestions('miss');
+renderCards();
+renderQuiz();
+renderNotes();
+</script>
+</body>
+</html>

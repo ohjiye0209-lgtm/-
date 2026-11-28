@@ -1338,7 +1338,8 @@ function renderNav(){
       + '<button class="nav-btn" data-action="open-settings"><span class="ic">'+ic('settings')+'</span><span>설정 · 백업</span></button>'
       + '<div class="nav-label">바로가기</div>'
       + '<a class="nav-btn" href="hanja-quiz.html"><span class="ic">'+ic('quiz')+'</span><span>아인 한자 퀴즈</span><span class="nav-out">'+ic('chevR')+'</span></a>'
-      + '<a class="nav-btn" href="bom-study.html"><span class="ic">'+ic('quiz')+'</span><span>봄이 국어·수학</span><span class="nav-out">'+ic('chevR')+'</span></a>';
+      + '<a class="nav-btn" href="bom-study.html"><span class="ic">'+ic('quiz')+'</span><span>봄이 국어·수학</span><span class="nav-out">'+ic('chevR')+'</span></a>'
+      + '<a class="nav-btn" href="bom-hanja.html"><span class="ic">'+ic('quiz')+'</span><span>봄이 한자 1단계</span><span class="nav-out">'+ic('chevR')+'</span></a>';
   }
   var bn = $('#bottomNav');
   if(bn){
@@ -1883,6 +1884,7 @@ function viewHome(){
       + '<span class="qs-label">바로가기</span>'
       + '<a class="quick-pill" href="hanja-quiz.html"><span class="em">📝</span>아인 한자 퀴즈'+ic('chevR')+'</a>'
       + '<a class="quick-pill bom-pill" href="bom-study.html"><span class="em">🌸</span>봄이 국어·수학'+ic('chevR')+'</a>'
+      + '<a class="quick-pill bom-pill" href="bom-hanja.html"><span class="em">🀄</span>봄이 한자 1단계'+ic('chevR')+'</a>'
     + '</div>'
     + '<div class="grid">'+members+'</div>'
     + '<div class="grid" style="margin-top:18px">'
@@ -2078,6 +2080,14 @@ function viewStudy(){
           + '<span class="hz-sub">국어 1~4단원 80문제와 수학 1~3단원 45문제를 카드로 풀고 바로 채점해요</span>'
         + '</span>'
         + '<span class="hz-go">학습 열기'+ic('chevR')+'</span>'
+      + '</a>'
+      + '<a class="hanja-hero bom-hero" href="bom-hanja.html">'
+        + '<span class="hz-glyph" aria-hidden="true">🀄</span>'
+        + '<span class="hz-txt">'
+          + '<span class="hz-title">봄이 한자 1단계<span class="new">모의고사 1·2회</span></span>'
+          + '<span class="hz-sub">틀린 한자 낱말카드 21장부터 보고, 객관식 퀴즈로 바로 확인해요</span>'
+        + '</span>'
+        + '<span class="hz-go">카드 열기'+ic('chevR')+'</span>'
       + '</a>'
     + '</div>'
     + (!editable ? lockNote(
@@ -2646,6 +2656,7 @@ function openDrawer(){
       }).join('')
     + '<a class="drawer-item wide" href="hanja-quiz.html"><span class="ic">'+ic('quiz')+'</span>아인 한자 퀴즈 열기</a>'
     + '<a class="drawer-item wide" href="bom-study.html"><span class="ic">'+ic('quiz')+'</span>봄이 국어·수학 열기</a>'
+    + '<a class="drawer-item wide" href="bom-hanja.html"><span class="ic">'+ic('quiz')+'</span>봄이 한자 1단계 열기</a>'
     + '<button class="drawer-item" data-action="open-profile"><span class="ic">'+ic('lock')+'</span>프로필 · 잠금</button>'
     + '<button class="drawer-item" data-action="open-settings"><span class="ic">'+ic('settings')+'</span>설정 · 백업</button>'
     + '</div></div>';
