@@ -381,6 +381,71 @@ textarea.inp{resize:vertical;min-height:64px;line-height:1.5}
 .quick-pill .em{font-size:13.5px}
 .quick-pill svg{width:12px;height:12px;opacity:.6}
 
+/* 가족 홈 — 아이들 한자 낱말카드 큰 바로가기 */
+.word-head{display:flex;align-items:baseline;gap:10px;margin:4px 3px 10px}
+.word-head h2{margin:0;font-size:15px;font-weight:800;letter-spacing:-.02em}
+.word-head .wh-hint{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--faint)}
+.word-heroes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:12px}
+.word-card{
+  position:relative;overflow:hidden;isolation:isolate;
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;
+  min-height:186px;padding:24px 26px;border-radius:26px;text-decoration:none;color:var(--ink);
+  background:linear-gradient(122deg,#FFF4CC 0%,#FFF9E6 48%,#FFE9F3 100%);
+  border:1.5px solid #F3DFB8;box-shadow:var(--shadow);
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+.word-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lift);border-color:#EAC684}
+.word-card:active{transform:translateY(0)}
+.word-card .wc-bg{
+  position:absolute;right:-24px;bottom:-62px;z-index:-1;pointer-events:none;user-select:none;
+  font-family:'Noto Serif KR','Apple SD Gothic Neo',serif;font-weight:900;font-size:196px;line-height:1;
+  color:rgba(190,142,32,.10);
+}
+.word-card .wc-glyph{
+  width:94px;height:94px;border-radius:26px;display:grid;place-items:center;
+  background:#fff;border:1px solid rgba(255,255,255,.95);color:#9A6A12;
+  font-family:'Noto Serif KR','Apple SD Gothic Neo',serif;font-weight:900;font-size:48px;line-height:1;
+  box-shadow:0 12px 26px -15px rgba(150,110,30,.75);
+}
+.word-card .wc-txt{display:block;min-width:0}
+.word-card .wc-kicker{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;letter-spacing:.03em;color:#A5872E}
+.word-card .wc-title{display:block;margin-top:5px;font-size:23px;font-weight:900;letter-spacing:-.04em;line-height:1.2}
+.word-card .wc-title .em{font-size:20px;margin-right:3px;vertical-align:-1px}
+.word-card .wc-sub{display:block;margin-top:7px;font-size:13px;font-weight:600;color:var(--muted);line-height:1.5}
+.word-card .wc-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.word-card .wc-chips span{font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:99px;background:#fff;color:#8A6A12;box-shadow:inset 0 0 0 1px rgba(138,106,18,.16)}
+.word-card .wc-go{
+  display:inline-flex;align-items:center;gap:6px;padding:12px 17px;border-radius:15px;
+  background:var(--ink);color:#fff;font-size:13.5px;font-weight:800;white-space:nowrap;
+  transition:background .16s;
+}
+.word-card .wc-go svg{width:15px;height:15px}
+.word-card:hover .wc-go{background:#403B49}
+.word-card.bom{background:linear-gradient(122deg,#E6FAEF 0%,#FFF8E4 50%,#FFE9F3 100%);border-color:#CFEBDB}
+.word-card.bom:hover{border-color:#A9DFBE}
+.word-card.bom .wc-bg{color:rgba(47,107,69,.09)}
+.word-card.bom .wc-glyph{color:#2F6B45;box-shadow:0 12px 26px -15px rgba(47,107,69,.6)}
+.word-card.bom .wc-kicker{color:#3E7A57}
+.word-card.bom .wc-chips span{color:#2F6B45;box-shadow:inset 0 0 0 1px rgba(47,107,69,.18)}
+.word-card.bom .wc-go{background:var(--mint-ink)}
+.word-card.bom:hover .wc-go{background:#255637}
+
+/* 가족 홈 — 봄이 국어·수학 */
+.study-bar{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px;
+  padding:14px 20px;border-radius:20px;text-decoration:none;color:var(--ink);
+  background:linear-gradient(120deg,#EEF5FF 0%,#FFF9E7 55%,#EDFBF3 100%);
+  border:1px solid #DCE7F5;box-shadow:var(--shadow-sm);
+  transition:transform .16s,box-shadow .16s,border-color .16s;
+}
+.study-bar:hover{transform:translateY(-1.5px);box-shadow:var(--shadow);border-color:#C6DAF1}
+.study-bar .sb-glyph{width:48px;height:48px;flex:0 0 48px;border-radius:15px;display:grid;place-items:center;background:#fff;font-size:23px;box-shadow:inset 0 0 0 1px rgba(45,42,50,.06)}
+.study-bar .sb-txt{flex:1;min-width:170px}
+.study-bar .sb-txt b{display:block;font-size:15px;font-weight:800;letter-spacing:-.02em}
+.study-bar .sb-txt span{display:block;margin-top:3px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.study-bar .sb-go{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:800;color:var(--blue-ink);white-space:nowrap}
+.study-bar .sb-go svg{width:13px;height:13px}
+
 /* calendar */
 .cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:8px}
 .cal-title{font-size:14px;font-weight:800}
@@ -704,6 +769,26 @@ a.drawer-item{text-decoration:none}
   .hanja-hero .hz-sub{font-size:11.5px;margin-top:3px}
   .hanja-hero .hz-go{grid-column:1/-1;width:100%;justify-content:center;padding:10px 11px;font-size:12.5px;border-radius:12px}
   .quick-strip{margin-bottom:14px;padding:8px 10px;border-radius:14px}
+  .word-head{margin:2px 2px 8px;flex-wrap:wrap;gap:4px 8px}
+  .word-head h2{font-size:13.5px}
+  .word-head .wh-hint{font-size:11px}
+  .word-heroes{grid-template-columns:1fr;gap:12px;margin-bottom:12px}
+  .word-card{grid-template-columns:auto minmax(0,1fr);gap:12px;min-height:0;padding:18px 18px 16px;border-radius:22px}
+  .word-card .wc-bg{font-size:150px;bottom:-44px;right:-14px}
+  .word-card .wc-glyph{width:68px;height:68px;border-radius:20px;font-size:34px}
+  .word-card .wc-title{font-size:19px;margin-top:3px}
+  .word-card .wc-title .em{font-size:17px}
+  .word-card .wc-kicker{font-size:10.5px}
+  .word-card .wc-sub{font-size:12px;margin-top:5px;line-height:1.45}
+  .word-card .wc-chips{margin-top:9px;gap:5px}
+  .word-card .wc-chips span{font-size:11px;padding:3px 9px}
+  .word-card .wc-go{grid-column:1/-1;width:100%;justify-content:center;padding:11px 12px;font-size:13px;border-radius:13px}
+  .study-bar{padding:12px 14px;border-radius:17px;gap:11px;margin-bottom:16px}
+  .study-bar .sb-glyph{width:42px;height:42px;flex:0 0 42px;border-radius:13px;font-size:20px}
+  .study-bar .sb-txt{min-width:0}
+  .study-bar .sb-txt b{font-size:13.5px}
+  .study-bar .sb-txt span{font-size:11.5px}
+  .study-bar .sb-go{font-size:12px;margin-left:auto}
 }
 @media (min-width:600px) and (max-width:860px){
   .grid{grid-template-columns:repeat(2,1fr)}
@@ -1880,12 +1965,36 @@ function viewHome(){
       + '</div>'
       + '<div class="weather" id="weatherCard">'+weatherHTML()+'</div>'
     + '</section>'
-    + '<div class="quick-strip">'
-      + '<span class="qs-label">바로가기</span>'
-      + '<a class="quick-pill" href="hanja-quiz.html"><span class="em">📝</span>아인 한자 퀴즈'+ic('chevR')+'</a>'
-      + '<a class="quick-pill bom-pill" href="bom-study.html"><span class="em">🌸</span>봄이 국어·수학'+ic('chevR')+'</a>'
-      + '<a class="quick-pill bom-pill" href="bom-hanja.html"><span class="em">🀄</span>봄이 한자 1단계'+ic('chevR')+'</a>'
+    + '<div class="word-head"><h2>🃏 아이들 한자 낱말카드</h2><span class="wh-hint">카드를 누르면 바로 열려요</span></div>'
+    + '<div class="word-heroes">'
+      + '<a class="word-card" href="hanja-quiz.html">'
+        + '<span class="wc-bg" aria-hidden="true">學</span>'
+        + '<span class="wc-glyph" aria-hidden="true">漢</span>'
+        + '<span class="wc-txt">'
+          + '<span class="wc-kicker">🐥 아인 · 2단계 모의고사</span>'
+          + '<span class="wc-title"><span class="em">🐥</span>아인 한자 낱말카드</span>'
+          + '<span class="wc-sub">시험에서 틀린 한자를 큰 카드로 먼저 보고, 객관식 퀴즈로 바로 확인해요</span>'
+          + '<span class="wc-chips"><span>🎯 틀린 것 집중</span><span>📚 전체 카드</span><span>❓ 객관식 퀴즈</span></span>'
+        + '</span>'
+        + '<span class="wc-go">카드 열기'+ic('chevR')+'</span>'
+      + '</a>'
+      + '<a class="word-card bom" href="bom-hanja.html">'
+        + '<span class="wc-bg" aria-hidden="true">花</span>'
+        + '<span class="wc-glyph" aria-hidden="true">春</span>'
+        + '<span class="wc-txt">'
+          + '<span class="wc-kicker">🌸 봄이 · 1단계 모의고사 1·2회</span>'
+          + '<span class="wc-title"><span class="em">🌸</span>봄이 한자 낱말카드</span>'
+          + '<span class="wc-sub">100문항 중 틀린 21장부터 외우고, 다 외우면 전체 카드에 도전해요</span>'
+          + '<span class="wc-chips"><span>🎯 틀린 21장</span><span>📚 전체 88장</span><span>❓ 객관식 퀴즈</span></span>'
+        + '</span>'
+        + '<span class="wc-go">카드 열기'+ic('chevR')+'</span>'
+      + '</a>'
     + '</div>'
+    + '<a class="study-bar" href="bom-study.html">'
+      + '<span class="sb-glyph" aria-hidden="true">🌸</span>'
+      + '<span class="sb-txt"><b>봄이 국어·수학 학습</b><span>국어 1~4단원 80문제 · 수학 1~3단원 45문제를 카드로 풀고 바로 채점해요</span></span>'
+      + '<span class="sb-go">학습 열기'+ic('chevR')+'</span>'
+    + '</a>'
     + '<div class="grid">'+members+'</div>'
     + '<div class="grid" style="margin-top:18px">'
       + '<section class="card mission-card col-7" data-theme="butter">'
