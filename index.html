@@ -553,6 +553,7 @@ textarea.inp{resize:vertical;min-height:64px;line-height:1.5}
 
 .kid-col{display:flex;flex-direction:column;gap:14px;min-width:0}
 @media (min-width:700px){.kids-home{grid-template-columns:1fr 1fr}.kids-home>.kid-col{grid-column:auto!important}}
+@media (min-width:700px){.boards{grid-template-columns:1fr 1fr}.boards>.sticker-board{grid-column:auto!important}}
 .kid-head{display:flex;align-items:center;gap:12px;padding:15px 16px;flex-wrap:wrap}
 .kid-head .av{width:54px;height:54px;border-radius:99px;flex:0 0 54px;background:#fff;box-shadow:0 6px 16px -10px rgba(120,100,70,.6)}
 .kh-txt{min-width:0}
@@ -2123,6 +2124,11 @@ function homeTodoList(kid){
   }).join('') + '</div>';
 }
 
+function homeKids(){
+  var me = currentUser();
+  if(KIDS.indexOf(me) >= 0) return KIDS.slice().sort(function(a,b){ return (a===me?0:1) - (b===me?0:1); });
+  return KIDS.slice();
+}
 function kidColumnHTML(kid){
   var m = M[kid];
   var r = routineRate(kid);
@@ -2179,7 +2185,7 @@ function viewHome(){
 
   return pageHead('가족 홈', '아인·봄의 오늘 루틴과 공부를 한눈에')
     + notes
-    + '<div class="grid kids-home">' + KIDS.map(kidColumnHTML).join('') + '</div>'
+    + '<div class="grid kids-home">' + homeKids().map(kidColumnHTML).join('') + '</div>'
     + '<div class="word-head"><h2>🃏 아이들 한자 낱말카드</h2><span class="wh-hint">카드를 누르면 바로 열려요</span></div>'
     + '<div class="word-heroes">'
       + '<a class="word-card" href="hanja-quiz.html">'
@@ -2658,7 +2664,7 @@ function viewStamps(){
   return pageHead('칭찬스티커판', '칭찬할 일이 생기면 스티커를 붙여 주세요. 한 판을 다 모으면 보상이 와요!')
     + (!isAdmin() ? lockNote(M[me].name + '님으로 접속 중이에요', '내 칸에는 내가, 엄마는 아인·봄 칸 모두에 스티커를 붙일 수 있어요.') : '')
     + picker
-    + '<div class="grid" style="margin-top:18px">' + myBoardFirst.map(stickerBoardHTML).join('') + '</div>'
+    + '<div class="grid boards" style="margin-top:18px">' + myBoardFirst.map(stickerBoardHTML).join('') + '</div>'
     + '<section class="card" style="margin-top:18px">'
       + '<div class="card-head"><span class="ic-badge" style="background:var(--butter);color:var(--butter-ink)">' + ic('gift') + '</span><h2>지금까지 모은 판</h2>'
         + '<span class="spacer"></span><span class="hint">한 판을 다 모으면 여기에 쌓여요</span></div>'
