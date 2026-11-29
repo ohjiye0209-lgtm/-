@@ -767,6 +767,11 @@ a.drawer-item{text-decoration:none}
 .check.view:hover{border-color:var(--line-2)}
 
 .pf-now{display:flex;align-items:center;gap:11px;background:var(--cream-2);border-radius:16px;padding:10px 12px}
+.reset-box{display:flex;flex-direction:column;gap:5px;padding:13px 14px;border-radius:16px;margin:0 0 14px;background:linear-gradient(105deg,#FFF0F5,#FFF9E7);border:1.5px solid #F6D6E2}
+.reset-box b{font-size:13.5px;letter-spacing:-.02em;color:#A8466A}
+.reset-box span{font-size:11.5px;font-weight:600;color:var(--muted);line-height:1.45;margin-bottom:5px}
+.reset-box .btn{width:100%;background:linear-gradient(100deg,#FBD3E2,#FFEAC6);border-color:transparent;color:#93305A;font-weight:800;font-size:12.5px}
+.reset-box .btn:hover{background:linear-gradient(100deg,#F9C6DA,#FFE3B8)}
 .modal.modal-wide{max-width:664px}
 .pf-cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .pf-col{min-width:0}
@@ -919,6 +924,30 @@ a.drawer-item{text-decoration:none}
   .stat .v{font-size:17px}
   .big-money{font-size:26px}
   .hero-date{font-size:21px}
+}
+/* 아이들 루틴 4칸: 태블릿·PC에서는 항상 가로 한 줄 */
+@media (min-width:720px){
+  .routine-cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .rcard{border-radius:15px}
+  .rcard .rc-art{height:auto;aspect-ratio:1/1}
+  .rcard .rc-no{top:5px;left:5px;width:18px;height:18px;font-size:9.5px}
+  .rcard .rc-kitty{width:28px;height:28px;right:3px;bottom:2px;border-width:1.5px}
+  .rcard .rc-body{padding:6px 7px 7px}
+  .rcard .rc-title{font-size:11px;line-height:1.25;letter-spacing:-.035em;word-break:keep-all}
+  .rcard .rc-hint{font-size:9px;margin-top:2px}
+  .rcard .rc-check span{width:32px;height:32px}
+  .rcard .rc-check svg{width:18px;height:18px}
+}
+@media (min-width:720px) and (max-width:1000px){
+  .routine-cards{gap:6px}
+  .rcard .rc-art .rc-no{width:16px;height:16px;font-size:8.5px;top:4px;left:4px}
+  .rcard .rc-kitty{width:24px;height:24px;right:2px;bottom:2px}
+  .rcard .rc-body{padding:5px 6px 6px}
+  .rcard .rc-title{font-size:10.5px;line-height:1.22}
+  .rcard .rc-hint{font-size:8.5px}
+}
+@media (max-width:520px){
+  .routine-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
@@ -1245,28 +1274,12 @@ function seed(){
       ]
     },
     allowance: {
-      ain: {start:10000, tx:[
-        {id:uid('tx'), type:'deposit', amount:5000, memo:'이번 주 용돈', date:d(-6)},
-        {id:uid('tx'), type:'spend', amount:1500, memo:'문구점 연필·지우개', date:d(-3)}
-      ]},
-      bom: {start:8000, tx:[
-        {id:uid('tx'), type:'deposit', amount:3000, memo:'이번 주 용돈', date:d(-6)},
-        {id:uid('tx'), type:'spend', amount:1200, memo:'슬라임 만들기 재료', date:d(-2)}
-      ]}
+      ain: {start:0, tx:[]},
+      bom: {start:0, tx:[]}
     },
     stamps: {
-      ain: [
-        {id:uid('sp'), date:d(-1), emoji:'🌟', label:'수학 문제집 완료', type:'study'},
-        {id:uid('sp'), date:d(-2), emoji:'🎀', label:'스스로 책가방 정리', type:'habit'},
-        {id:uid('sp'), date:d(-3), emoji:'📚', label:'독서 30분', type:'study'},
-        {id:uid('sp'), date:d(-5), emoji:'🍓', label:'양치 잘하기', type:'habit'},
-        {id:uid('sp'), date:d(-6), emoji:'🐥', label:'영어 단어 20개', type:'study'}
-      ],
-      bom: [
-        {id:uid('sp'), date:d(-1), emoji:'💖', label:'받아쓰기 100점', type:'study'},
-        {id:uid('sp'), date:d(-2), emoji:'🌸', label:'장난감 정리', type:'habit'},
-        {id:uid('sp'), date:d(-4), emoji:'🐰', label:'동화책 읽기', type:'study'}
-      ]
+      ain: [],
+      bom: []
     },
     boards: {
       ain: {target:10, reward:'갖고 싶던 레고 미니피겨', done:0, history:[]},
@@ -2526,7 +2539,10 @@ function viewAllowance(){
     + (!admin && !own ? lockNote(M[currentUser()].name + '님으로 접속 중이라 용돈 기록은 보기만 할 수 있어요', '시작 금액과 입금·사용 내역은 엄마 지예님이 관리해요.') : '')
     + '<div class="grid">'
       + '<section class="card col-5" data-theme="'+m.theme+'" style="background:linear-gradient(160deg,'+THEME_SOFT[m.theme]+' 0%,#fff 66%)">'
-        + '<div class="card-head">'+avBox(kid,38)+'<div><h2>'+m.name+'의 용돈</h2><div class="card-sub">현재 잔액</div></div></div>'
+        + '<div class="card-head">'+avBox(kid,38)+'<div><h2>'+m.name+'의 용돈</h2><div class="card-sub">현재 잔액</div></div>'
+          + '<span class="spacer"></span>'
+          + (admin ? '<button class="pill-btn" data-action="edit-money" data-kid="'+kid+'" aria-label="'+esc(m.name)+' 용돈 금액 수정">'+ic('edit')+'금액 수정</button>' : '')
+        + '</div>'
         + '<div class="big-money">'+num(b.total)+'<span style="font-size:18px;font-weight:700;color:var(--muted)"> 원</span></div>'
         + '<div class="money-sub">시작 '+num(b.start)+'원 + 입금 '+num(b.dep)+'원 + 공부 적립 '+num(b.earn)+'원 − 사용 '+num(b.spend)+'원</div>'
         + '<div class="stats" style="margin-top:16px">'
@@ -2611,6 +2627,7 @@ function stickerBoardHTML(kid){
       + (admin ? '<button type="button" class="icon-btn" data-action="edit-board" data-kid="' + kid + '" aria-label="보상과 칸 수 수정">' + ic('edit') + '</button>' : '')
     + '</div>'
     + '<div class="slots">' + cells + '</div>'
+    + (admin ? '<div class="hint" style="text-align:center;margin:-4px 0 12px">붙은 스티커를 누르면 바로 지울 수 있어요</div>' : '')
     + (full
         ? (can
             ? '<button type="button" class="btn primary block" data-action="claim-board" data-kid="' + kid + '">' + ic('gift') + '보상 받고 새 판 시작</button>'
@@ -2844,6 +2861,13 @@ function openSettings(){
   var uid = currentUser();
   openModal(
     '<h3>설정 · 백업</h3><p class="modal-sub">모든 기록은 이 브라우저(로컬 저장소)에만 저장돼요. 기기를 옮길 때는 백업 파일을 이용해 주세요.</p>'
+    + (admin
+        ? '<div class="reset-box">'
+            + '<b>스티커·용돈 0으로 초기화</b>'
+            + '<span>아인·봄 칭찬스티커를 모두 비우고 용돈을 0원으로 돌려요. 루틴·할 일·공부 항목은 그대로 남아요.</span>'
+            + '<button class="btn danger block" data-action="reset-stickers-money">🔄 스티커·용돈 0으로 초기화</button>'
+          + '</div>'
+        : '')
     + '<div class="pf-now" style="margin-bottom:14px" data-theme="'+M[uid].theme+'">'+avBox(uid, 42)
       + '<div><b>'+esc(M[uid].name)+'</b><span>'+esc(roleBadge(uid))+'</span></div>'
       + '<button class="btn sm" data-action="open-profile">'+ic('lock')+'프로필 · 잠금</button>'
@@ -2929,6 +2953,32 @@ function doImport(text){
     render({top:true});
     toast('데이터를 가져왔어요');
   });
+}
+function resetStickersAllowance(){
+  if(!canManageSettings()){ toast('초기화는 엄마만 할 수 있어요'); return; }
+  confirmModal('스티커·용돈 0으로 초기화', '아인·봄의 칭찬스티커를 모두 비우고 용돈을 0원(시작 0원, 내역 없음)으로 되돌립니다. 루틴·할 일·공부 항목은 그대로 남아요.', '0으로 초기화', function(){
+    var prevStamps = {}, prevAllow = {}, prevBoards = {}, prevRewards = state.rewards;
+    KIDS.forEach(function(k){
+      prevStamps[k] = state.stamps[k];
+      prevAllow[k] = state.allowance[k];
+      prevBoards[k] = state.boards[k];
+      var c = boardCfg(k);
+      state.stamps[k] = [];
+      state.allowance[k] = {start:0, tx:[]};
+      state.boards[k] = {target:c.target, reward:c.reward, done:0, history:[]};
+    });
+    if(Array.isArray(state.rewards)) state.rewards = [];
+    persist(); render({top:true});
+    toast('아인·봄 스티커·용돈을 0으로 비웠어요', {undo:function(){
+      KIDS.forEach(function(k){
+        state.stamps[k] = prevStamps[k];
+        state.allowance[k] = prevAllow[k];
+        state.boards[k] = prevBoards[k];
+      });
+      state.rewards = prevRewards;
+      persist(); render({top:true});
+    }});
+  }, {danger:true});
 }
 function resetAll(){
   if(!canManageSettings()){ toast('초기화는 엄마만 할 수 있어요'); return; }
@@ -3129,6 +3179,19 @@ function editBoardModal(kid){
     + '</form>'
   );
 }
+function editMoneyModal(kid){
+  var b = balance(kid);
+  openModal(
+    '<h3>용돈 금액 수정</h3><p class="modal-sub">'+esc(M[kid].name)+'의 현재 잔액이나 시작 금액을 바로 바꿀 수 있어요. 입금·사용 내역은 그대로 남아요.</p>'
+    + '<form data-form="save-money" data-kid="'+kid+'">'
+      + '<label class="fld"><span>현재 잔액(원)</span><input class="inp" type="number" name="balance" min="0" step="1" value="'+b.total+'" required></label>'
+      + '<label class="fld"><span>시작 금액(원)</span><input class="inp" type="number" name="start" min="0" step="1" value="'+b.start+'"></label>'
+      + '<div class="hint" style="margin:2px 0 12px">현재 잔액을 고치면 시작 금액이 자동으로 맞춰지고, 시작 금액만 고치면 그만큼 잔액이 바뀌어요.</div>'
+      + '<div class="modal-actions"><button type="button" class="btn ghost" data-action="close-modal">취소</button>'
+        + '<button class="btn primary" type="submit">저장</button></div>'
+    + '</form>'
+  );
+}
 function editStartModal(kid){
   var b = balance(kid);
   openModal(
@@ -3294,6 +3357,8 @@ document.addEventListener('click', function(e){
         doImport(ta.value);
       })(); break;
     case 'reset-all': resetAll(); break;
+    case 'reset-stickers-money': resetStickersAllowance(); break;
+    case 'edit-money': if(!canEditAllowance(ds.kid)){ denyPerm('금액은 엄마만 바꿀 수 있어요'); break; } editMoneyModal(ds.kid); break;
   }
 });
 
@@ -3424,6 +3489,30 @@ document.addEventListener('submit', function(e){
     state.mission.date = t;
     persist(); closeModal(); render();
     toast('오늘의 미션을 정했어요');
+  }
+  else if(kind === 'save-money'){
+    var kid7 = f.getAttribute('data-kid');
+    if(!canEditAllowance(kid7)){ denyPerm('금액은 엄마만 바꿀 수 있어요'); return; }
+    var b7 = balance(kid7);
+    var wantRaw = String(d.balance == null ? '' : d.balance).trim();
+    var startRaw = String(d.start == null ? '' : d.start).trim();
+    var want = wantRaw === '' ? NaN : Math.round(Number(wantRaw));
+    var st7 = startRaw === '' ? NaN : Math.round(Number(startRaw));
+    if(isNaN(want) && isNaN(st7)){ toast('금액을 입력해 주세요'); return; }
+    if(!isNaN(want) && want !== b7.total){
+      var need = want - b7.dep - b7.earn + b7.spend;
+      if(need < 0){
+        /* 내역 합계보다 적은 잔액: 시작 0원으로 두고 차액을 ‘잔액 수정’ 내역으로 맞춘다 */
+        state.allowance[kid7].start = 0;
+        state.allowance[kid7].tx.push({id:uid('tx'), type:'spend', amount:Math.abs(need), memo:'잔액 수정', date:today(), source:null, itemId:null, ts:Date.now()});
+      } else {
+        state.allowance[kid7].start = Math.max(0, need);
+      }
+    } else {
+      state.allowance[kid7].start = Math.max(0, isNaN(st7) ? b7.start : st7);
+    }
+    persist(); closeModal(); render();
+    toast(M[kid7].name + ' 용돈을 ' + won(balance(kid7).total) + '으로 맞췄어요');
   }
   else if(kind === 'save-start'){
     var kid6 = f.getAttribute('data-kid');
